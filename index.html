@@ -67,10 +67,18 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .gate li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 2px 8px var(--sh);font-size:16px}
 .gate .nr{width:30px;height:30px;flex:0 0 30px;border-radius:99px;background:var(--or);color:var(--onor);display:flex;align-items:center;justify-content:center;font-weight:700}
 .gate .gi{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center}.gate .gi svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gate .gi .applogo{width:34px;height:34px;flex-basis:34px;border-radius:10px}.gate .gi .applogo svg{width:26px;height:26px}
-.uitlegkaart{background:var(--card);border-radius:26px;box-shadow:0 4px 14px var(--sh);padding:26px 20px;text-align:center;margin:8px 0 14px;min-height:330px}
-.uitlegkaart .ic{width:96px;height:96px;border-radius:99px;background:var(--acc);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}.uitlegkaart .ic svg{width:52px;height:70px}
-.uitlegkaart .w{font-size:14px;color:var(--soft)}.uitlegkaart h2{font-family:Barlow;font-weight:700;font-size:33px;line-height:1.05;margin:2px 0 10px}.uitlegkaart p{font-size:16.5px;line-height:1.45}
 .onderaan{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+#tour{position:fixed;inset:0;z-index:40}
+.tour-gat{position:fixed;border-radius:28px;box-shadow:0 0 0 9999px rgba(5,18,16,.72);pointer-events:none}
+.tour-pijl{position:fixed;inset:0;pointer-events:none;fill:none;stroke:var(--or);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tour-wolk{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:24px;padding:16px 18px 14px;box-shadow:0 16px 40px -12px rgba(0,0,0,.6)}
+.tour-kop{display:flex;justify-content:space-between;align-items:center;min-height:32px}
+.tour-label{font-size:13px;font-weight:600;color:var(--soft)}
+.tour-wolk h3{font-family:Barlow;font-weight:700;font-size:26px;line-height:1.05;margin:4px 0 4px}
+.tour-wolk p{font-size:16px;margin:0 0 6px}
+.tour-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.tour-nav .knop,.tour-sluit{width:auto;padding:10px 20px;min-height:44px}
+.tour-sluit{min-height:32px;padding:4px 14px;font-size:14px}
 /* algemeen */
 .teller{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:8px}
 .vraagkaart{background:var(--card);border-radius:22px;box-shadow:0 4px 14px var(--sh);padding:18px;text-align:center;margin-bottom:14px}
@@ -148,6 +156,7 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 </head>
 <body>
 <div id="app"></div>
+<div id="tour" hidden></div>
 <script>
 {
 // =================== SYMBOLEN ===================
@@ -750,26 +759,40 @@ go.schermInfo=()=>{
  app.innerHTML=kop('Op je beginscherm','over')+`<p>Dan werkt Stroomstoot als een echte app. Zonder beginscherm kan je telefoon de gegevens van een website na een tijdje opruimen, vooral op een iPhone. Dan ben je je voortgang kwijt.</p>${beginschermStappen()}<p class="tip">Gebruik je hem al in je browser? Maak dan eerst een back-up en zet die terug in de app op je beginscherm.</p>`;
  bovenaan();
 };
-const UITLEG=[
- {ic:null,w:'Welkom',t:'Stroomstoot',u:`${WAT} Met af en toe een grapje, want examenstress is al spannend genoeg.`},
- {ic:'maak',w:'Stap 1 · Kennen',t:'Leer de symbolen',u:'Bekijk de symbolen per groepje, één kaart tegelijk. Daarna check je jezelf met een rondje memory.'},
- {ic:'spoel',w:'Stap 2 · Stampen',t:'Quiz',u:'Wat je fout hebt, komt snel terug. Wat je goed hebt, komt over een paar dagen terug. Zo blijft het hangen tot het examen.'},
- {ic:'lamp',w:'Stap 3 · Snappen',t:'Schema-lab',u:'Maak een schema af en zet er spanning op. Houd de knoppen vast en kijk hoe de stroom loopt. Net als met echte draden in je handen.'},
- {ic:'sensor',w:'Stap 4 · Toepassen',t:'Storingsjacht',u:'Zoek storingen met SMIDO. En ruim de rommel op van de prutsmonteur, die alles even snel aansluit.'},
- {ic:null,w:'Elke dag een stroomstootje',t:'Tien minuten is genoeg',u:'Bovenaan het startscherm zie je hoe examenklaar je bent en wat je vandaag moet opfrissen. Liever elke dag even dan één keer heel lang.'},
+// Uitleg bij de eerste keer: overlay op het startscherm, zoals in HopHap en Ta-daa
+const TOUR=[
+ {doel:'.meter',kop:'Zo examenklaar ben je',tekst:'Hier zie je hoe ver je bent en wat je vandaag moet opfrissen.'},
+ {doel:'.route .stap:nth-child(1)',kop:'Begin hier',tekst:'Leer de symbolen per groepje. Daarna check je jezelf met memory.'},
+ {doel:'.route .stap:nth-child(2)',kop:'Elke dag een quizrondje',tekst:'Wat je goed hebt, komt over een paar dagen terug. Zo blijft het hangen tot het examen.'},
+ {doel:'.route .stap:nth-child(3)',kop:'Zet er spanning op',tekst:'Maak een schema af en kijk hoe de stroom loopt.'},
+ {doel:'.route .stap:nth-child(4)',kop:'Jaag op storingen',tekst:'Los storingen op met SMIDO en ruim de rommel op van de prutsmonteur.'},
 ];
-let UI=0,UITVAN=null;
-go.uitleg=van=>{UI=0;UITVAN=van||null;uitlegTeken()};
-function uitlegTeken(){
- const s=UITLEG[UI],laatste=UI===UITLEG.length-1;
- app.innerHTML=(UITVAN?kop('Uitleg','over'):'<div style="height:12px"></div>')+`<div class="stipjes">${UITLEG.map((x,i)=>`<i class="${i===UI?'nu':''}"></i>`).join('')}</div>
- <div class="uitlegkaart">${s.ic?`<div class="ic">${svg(s.ic)}</div>`:appLogo('groot')}<div class="w">${s.w}</div><h2>${s.t}</h2><p>${s.u}</p></div>
- <div class="knoprij">${UI>0?'<button class="knop zacht" data-go="uitlegTerug">Vorige</button>':''}<button class="knop" data-go="${laatste?'uitlegKlaar':'uitlegVerder'}">${laatste?'Aan de slag!':'Volgende'}</button></div>`;
- bovenaan();
+let TS=-1;
+go.uitleg=()=>{go.thuis();TS=0;setTimeout(tourTeken,30)};
+function tourKlaar(){TS=-1;const box=$('#tour');box.hidden=true;box.innerHTML='';data.welkom=true;bewaar();go.thuis()}
+function tourTeken(){
+ const st=TOUR[TS],el=document.querySelector(st.doel),box=$('#tour');
+ if(!el)return tourKlaar();
+ el.scrollIntoView({block:'center'});
+ const r=el.getBoundingClientRect(),pad=6,H=innerHeight,W=innerWidth,laatste=TS===TOUR.length-1;
+ box.hidden=false;
+ box.innerHTML=`<div class="tour-gat" style="top:${r.top-pad}px;left:${r.left-pad}px;width:${r.width+2*pad}px;height:${r.height+2*pad}px"></div>
+ <svg class="tour-pijl" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"></svg>
+ <div class="tour-wolk" role="dialog" aria-modal="true" aria-label="${st.kop}">
+  <div class="tour-kop"><p class="tour-label">Uitleg ${TS+1} van ${TOUR.length}</p>${data.welkom?'<button class="knop zacht tour-sluit" data-tour="klaar">Sluiten</button>':''}</div>
+  <h3>${st.kop}</h3><p>${st.tekst}</p>
+  <div class="tour-nav">${TS?'<button class="knop zacht" data-tour="terug">Vorige</button>':'<span></span>'}<button class="knop" data-tour="${laatste?'klaar':'verder'}">${laatste?'Aan de slag!':'Volgende'}</button></div></div>`;
+ const w=box.querySelector('.tour-wolk'),h=w.offsetHeight,gat=36,boven=r.top-pad,onder=r.bottom+pad;
+ const kant=onder+gat+h<=H-12?'onder':'boven';
+ w.style.top=(kant==='onder'?onder+gat:Math.max(12,boven-gat-h))+'px';
+ const wr=w.getBoundingClientRect(),cx=Math.min(Math.max(r.left+r.width/2,28),W-28);
+ const sy=kant==='onder'?wr.top-6:wr.bottom+6,ey=kant==='onder'?onder+6:boven-6,k=9,r1=kant==='onder'?-1:1;
+ box.querySelector('.tour-pijl').innerHTML=`<path d="M${cx},${sy} L${cx},${ey}"/><path d="M${cx-k},${ey-r1*k} L${cx},${ey} L${cx+k},${ey-r1*k}"/>`;
+ const v=box.querySelector('[data-tour="verder"],[data-tour="klaar"]:not(.tour-sluit)');if(v)v.focus({preventScroll:true});
 }
-go.uitlegVerder=()=>{UI++;uitlegTeken()};
-go.uitlegTerug=()=>{UI--;uitlegTeken()};
-go.uitlegKlaar=()=>{data.welkom=true;bewaar();go.thuis()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(!b)return;const a=b.dataset.tour;
+ if(a==='verder'){TS++;tourTeken()}else if(a==='terug'){TS--;tourTeken()}else tourKlaar()});
+addEventListener('resize',()=>{if(TS>=0)tourTeken()});
 go.over=()=>{
  app.innerHTML=kop('Over Stroomstoot')+`<div class="welkom" style="padding-top:4px">${appLogo('groot')}<p>${WAT}</p></div>
  <div class="lijst">
