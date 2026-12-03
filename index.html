@@ -68,17 +68,9 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .gate .nr{width:30px;height:30px;flex:0 0 30px;border-radius:99px;background:var(--or);color:var(--onor);display:flex;align-items:center;justify-content:center;font-weight:700}
 .gate .gi{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center}.gate .gi svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gate .gi .applogo{width:34px;height:34px;flex-basis:34px;border-radius:10px}.gate .gi .applogo svg{width:26px;height:26px}
 .onderaan{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-#tour{position:fixed;inset:0;z-index:40}
-.tour-gat{position:fixed;border-radius:28px;box-shadow:0 0 0 9999px rgba(5,18,16,.72);pointer-events:none}
-.tour-pijl{position:fixed;inset:0;pointer-events:none;fill:none;stroke:var(--or);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.tour-wolk{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:24px;padding:16px 18px 14px;box-shadow:0 16px 40px -12px rgba(0,0,0,.6)}
-.tour-kop{display:flex;justify-content:space-between;align-items:center;min-height:32px}
-.tour-label{font-size:13px;font-weight:600;color:var(--soft)}
-.tour-wolk h3{font-family:Barlow;font-weight:700;font-size:26px;line-height:1.05;margin:4px 0 4px}
-.tour-wolk p{font-size:16px;margin:0 0 6px}
-.tour-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
-.tour-nav .knop,.tour-sluit{width:auto;padding:10px 20px;min-height:44px}
-.tour-sluit{min-height:32px;padding:4px 14px;font-size:14px}
+.browserlet{display:flex;gap:12px;align-items:flex-start;width:100%;border:0;text-align:left;background:var(--peach);color:var(--ortx);border-radius:22px;padding:14px 16px;margin-bottom:14px;font-size:15px;line-height:1.35}
+.browserlet b{display:block;font-size:16.5px;margin-bottom:2px}
+.uitroep{width:30px;height:30px;flex:0 0 30px;border-radius:99px;background:var(--or);color:var(--onor);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
 /* algemeen */
 .teller{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:8px}
 .vraagkaart{background:var(--card);border-radius:22px;box-shadow:0 4px 14px var(--sh);padding:18px;text-align:center;margin-bottom:14px}
@@ -156,7 +148,6 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 </head>
 <body>
 <div id="app"></div>
-<div id="tour" hidden></div>
 <script>
 {
 // =================== SYMBOLEN ===================
@@ -459,6 +450,7 @@ go.thuis=()=>{
  ];
  const pct=klaarScore();
  app.innerHTML=`<div class="groet">${appLogo()}<div><h1>Stroomstoot</h1><p>Schema's lezen zonder kortsluiting in je hoofd.</p></div></div>
+ ${SITE&&!isApp()?`<button class="browserlet" data-go="schermInfo"><span class="uitroep">!</span><span><b>Je gebruikt Stroomstoot in je browser</b>Zo kan je voortgang zomaar verdwijnen. Zet hem op je beginscherm, dan blijft alles bewaard. Tik hier voor uitleg.</span></button>`:''}
  <button class="meter" data-go="voortgang"><b>Je bent voor ${pct}% examenklaar</b><span>${s.lastig?`Vandaag ${s.lastig===1?'komt er 1 terug':'komen er '+s.lastig+' terug'} om op te frissen.`:'Tik hier voor je voortgang.'}</span><div class="balk"><i style="width:${pct}%"></i></div></button>
  <div class="route">${st.map((x,i)=>`<div class="stap"><button class="open" data-go="${x.go}" aria-label="${x.t}"></button><div class="ic">${svg(x.ic)}</div><div class="t"><div class="w">${x.w}${i===volgende?'<span class="badge">Volgende stap</span>':''}</div><b>${x.t}</b><p>${x.u}</p><div class="stand">${s.klaar[i]?'✓ ':''}${x.stand}</div>${x.extra||''}</div></div>`).join('')}</div>
  <p class="volgorde">Begin bij stap 1 en doe na elk groepje een quizrondje. Kun je de meeste symbolen dromen, ga dan door naar het lab en de storingen. Daarna elke dag een quizrondje en één schema of storing.</p>
@@ -754,49 +746,17 @@ go.beginscherm=()=>{
  <button class="knop zacht" data-go="liever">Liever in je browser gebruiken</button>`;
  bovenaan();
 };
-go.liever=()=>{try{localStorage.setItem('stroomstoot-browser','1')}catch(e){}data.welkom?go.thuis():go.uitleg()};
+go.liever=()=>{try{localStorage.setItem('stroomstoot-browser','1')}catch(e){}go.thuis()};
 go.schermInfo=()=>{
- app.innerHTML=kop('Op je beginscherm','over')+`<p>Dan werkt Stroomstoot als een echte app. Zonder beginscherm kan je telefoon de gegevens van een website na een tijdje opruimen, vooral op een iPhone. Dan ben je je voortgang kwijt.</p>${beginschermStappen()}<p class="tip">Gebruik je hem al in je browser? Maak dan eerst een back-up en zet die terug in de app op je beginscherm.</p>`;
+ const ios=isIOS(),inApp=isApp();
+ app.innerHTML=kop('Op je beginscherm',inApp?'over':'thuis')+`<div class="uitlegblok"><h3>Waarom niet in de browser?</h3><p>Je browser ziet Stroomstoot als een gewone website. ${ios?'Open je hem een week niet, dan mag je iPhone je voortgang wissen.':'Raakt je telefoon vol, dan mag je browser je voortgang opruimen.'} Wis je je geschiedenis, dan ben je ook alles kwijt. En voor het examen telt juist wat je over een paar weken hebt opgebouwd.</p><p>Op je beginscherm werkt Stroomstoot als een echte app. Je voortgang blijft dan bewaard, ook als je hem een tijdje niet opent.</p></div>
+ <h3 style="font-family:Barlow;font-size:24px;margin:18px 0 0">Zo doe je het</h3>${beginschermStappen()}
+ ${ios?`<div class="uitlegblok"><h3>Al geoefend in de browser?</h3><p>Op een iPhone gaat je voortgang niet vanzelf mee naar de app op je beginscherm. Maak daarom eerst een back-up. Open daarna Stroomstoot vanaf je beginscherm en zet de back-up terug bij Over Stroomstoot.</p><button class="knop zacht" data-go="backup" data-arg="schermInfo">Maak eerst een back-up</button></div>`:'<p class="tip">Je voortgang gaat vanzelf mee naar de app op je beginscherm.</p>'}`;
  bovenaan();
 };
-// Uitleg bij de eerste keer: overlay op het startscherm, zoals in HopHap en Ta-daa
-const TOUR=[
- {doel:'.meter',kop:'Zo examenklaar ben je',tekst:'Hier zie je hoe ver je bent en wat je vandaag moet opfrissen.'},
- {doel:'.route .stap:nth-child(1)',kop:'Begin hier',tekst:'Leer de symbolen per groepje. Daarna check je jezelf met memory.'},
- {doel:'.route .stap:nth-child(2)',kop:'Elke dag een quizrondje',tekst:'Wat je goed hebt, komt over een paar dagen terug. Zo blijft het hangen tot het examen.'},
- {doel:'.route .stap:nth-child(3)',kop:'Zet er spanning op',tekst:'Maak een schema af en kijk hoe de stroom loopt.'},
- {doel:'.route .stap:nth-child(4)',kop:'Jaag op storingen',tekst:'Los storingen op met SMIDO en ruim de rommel op van de prutsmonteur.'},
-];
-let TS=-1;
-go.uitleg=()=>{go.thuis();TS=0;setTimeout(tourTeken,30)};
-function tourKlaar(){TS=-1;const box=$('#tour');box.hidden=true;box.innerHTML='';data.welkom=true;bewaar();go.thuis()}
-function tourTeken(){
- const st=TOUR[TS],el=document.querySelector(st.doel),box=$('#tour');
- if(!el)return tourKlaar();
- el.scrollIntoView({block:'center'});
- const r=el.getBoundingClientRect(),pad=6,H=innerHeight,W=innerWidth,laatste=TS===TOUR.length-1;
- box.hidden=false;
- box.innerHTML=`<div class="tour-gat" style="top:${r.top-pad}px;left:${r.left-pad}px;width:${r.width+2*pad}px;height:${r.height+2*pad}px"></div>
- <svg class="tour-pijl" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"></svg>
- <div class="tour-wolk" role="dialog" aria-modal="true" aria-label="${st.kop}">
-  <div class="tour-kop"><p class="tour-label">Uitleg ${TS+1} van ${TOUR.length}</p>${data.welkom?'<button class="knop zacht tour-sluit" data-tour="klaar">Sluiten</button>':''}</div>
-  <h3>${st.kop}</h3><p>${st.tekst}</p>
-  <div class="tour-nav">${TS?'<button class="knop zacht" data-tour="terug">Vorige</button>':'<span></span>'}<button class="knop" data-tour="${laatste?'klaar':'verder'}">${laatste?'Aan de slag!':'Volgende'}</button></div></div>`;
- const w=box.querySelector('.tour-wolk'),h=w.offsetHeight,gat=36,boven=r.top-pad,onder=r.bottom+pad;
- const kant=onder+gat+h<=H-12?'onder':'boven';
- w.style.top=(kant==='onder'?onder+gat:Math.max(12,boven-gat-h))+'px';
- const wr=w.getBoundingClientRect(),cx=Math.min(Math.max(r.left+r.width/2,28),W-28);
- const sy=kant==='onder'?wr.top-6:wr.bottom+6,ey=kant==='onder'?onder+6:boven-6,k=9,r1=kant==='onder'?-1:1;
- box.querySelector('.tour-pijl').innerHTML=`<path d="M${cx},${sy} L${cx},${ey}"/><path d="M${cx-k},${ey-r1*k} L${cx},${ey} L${cx+k},${ey-r1*k}"/>`;
- const v=box.querySelector('[data-tour="verder"],[data-tour="klaar"]:not(.tour-sluit)');if(v)v.focus({preventScroll:true});
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tour]');if(!b)return;const a=b.dataset.tour;
- if(a==='verder'){TS++;tourTeken()}else if(a==='terug'){TS--;tourTeken()}else tourKlaar()});
-addEventListener('resize',()=>{if(TS>=0)tourTeken()});
 go.over=()=>{
  app.innerHTML=kop('Over Stroomstoot')+`<div class="welkom" style="padding-top:4px">${appLogo('groot')}<p>${WAT}</p></div>
  <div class="lijst">
-  <button class="rij" data-go="uitleg" data-arg="over"><div class="t"><b>Uitleg nog eens bekijken</b><span>Hoe werkt Stroomstoot?</span></div><span class="pijl">›</span></button>
   <button class="rij" data-go="schermInfo"><div class="t"><b>Zet Stroomstoot op je beginscherm</b><span>Dan werkt hij als een echte app.</span></div><span class="pijl">›</span></button>
   <button class="rij" data-go="backup" data-arg="over"><div class="t"><b>Back-up</b><span>Voor als je een nieuwe telefoon krijgt.</span></div><span class="pijl">›</span></button>
  </div>
@@ -829,8 +789,7 @@ async function zetTerug(f){
 }
 function start(){
  let browser=false;try{browser=!!localStorage.getItem('stroomstoot-browser')}catch(e){}
- if(SITE&&!isApp()&&!browser&&!data.welkom)return go.beginscherm();
- if(!data.welkom)return go.uitleg();
+ if(SITE&&!isApp()&&!browser)return go.beginscherm();
  go.thuis();
 }
 if(SITE&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
