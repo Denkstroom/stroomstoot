@@ -56,7 +56,7 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .applogo.groot{width:96px;height:96px;border-radius:26px;margin:0 auto 14px}.applogo.groot svg{width:74px;height:74px}
 .meter{display:block;width:100%;border:0;text-align:left;background:var(--card);border-radius:22px;box-shadow:0 4px 14px var(--sh);padding:14px 16px;margin-bottom:14px;color:var(--ink)}
 .meter b{display:block;font-size:17px}.meter span{display:block;font-size:14px;color:var(--soft);margin-bottom:8px}
-.balk{height:12px;border-radius:99px;background:var(--grey);overflow:hidden}.balk i{display:block;height:100%;border-radius:99px;background:var(--or);min-width:6px}
+.balk{height:12px;border-radius:99px;background:var(--grey);overflow:hidden}.balk i{display:block;height:100%;border-radius:99px;background:var(--or);min-width:6px}.balk i[style="width:0%"]{min-width:0}
 .vrij{background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 2px 8px var(--sh)}
 .vrij .vt{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:15px}.vrij .vt span{color:var(--soft);white-space:nowrap}
 .blokken{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
@@ -333,6 +333,54 @@ const SCHEMAS=[
    {v:'K1 en K33 staan aan. Dan komt er metaal bij de sensor. Wat doet KM1?',o:[['KM1 trekt aan.',1],['Niks, de sensor geeft alleen een seintje aan H1.',0],['H1 gaat uit.',0]],uit:'De sensor sluit zijn contact. Nu zijn alle contacten dicht en krijgt de spoel van KM1 spanning.',demo:[{K1:true,K33:true},{SENS:true}]},
    {v:'Alles draait, maar de vrijgave K33 valt weg. Wat gebeurt er?',o:[['KM1 valt af, de stroom stopt bij K33.',1],['KM1 blijft aan, want de sensor ziet nog metaal.',0],['F1 spreekt aan.',0]],uit:'Alle contacten staan in serie. Gaat er één open, dan krijgt de spoel geen spanning meer.',demo:[{K1:true,K33:true,SENS:true},{K33:false}]},
   ]},
+ {id:'omkeer',t:'Omkeerschakeling',sub:'Motor rechtsom en linksom, met vergrendeling',w:440,h:640,
+  draad:[[30,20,410,20,'L'],[30,620,410,620],[220,20,220,40,'L'],[220,120,220,130,'b'],[220,210,220,230,'c'],[70,230,370,230,'c'],[70,230,70,240,'c'],[170,230,170,240,'c'],[270,230,270,240,'c'],[370,230,370,240,'c'],
+   [70,320,70,340,'a1'],[170,320,170,340,'a2'],[70,340,170,340,'a'],[70,340,70,350,'a'],[70,430,70,450,'a3'],[70,530,70,620],
+   [270,320,270,340,'b1'],[370,320,370,340,'b2'],[270,340,370,340,'bb'],[270,340,270,350,'bb'],[270,430,270,450,'b3'],[270,530,270,620]],
+  tekst:[[30,14,'L1'],[30,636,'N']],
+  items:[
+   {id:'f2',s:'therm9596',x:220,y:40,lab:'F2',nu:['95','96'],in:'L',k:'F2',slot:0,opt:['therm9596','verbreek','zekering','drukverbreek'],why:'F2 met 95-96 is het hulpcontact van het thermisch relais. Wordt de motor te warm, dan gaat het open en vallen KM1 en KM2 allebei af.'},
+   {id:'s0',s:'drukverbreek',x:220,y:130,lab:'S0 RD',nu:['1','2'],in:'b',k:'S0',slot:1,opt:['drukverbreek','drukmaak','noodstop','maak'],why:'S0 is de stopknop. Hij zit vóór beide takken, dus hij stopt de motor in beide draairichtingen.'},
+   {id:'s1',s:'drukmaak',x:70,y:240,lab:'S1',nu:['3','4'],in:'c',k:'S1'},
+   {id:'km1h',s:'maak',x:170,y:240,lab:'KM1',nu:['13','14'],in:'c',k:'KM1',slot:2,opt:['maak','verbreek','drukmaak','tijdcontact'],why:'Het maakcontact 13-14 van KM1 staat naast startknop S1. Dat is de zelfhouding voor rechtsom.'},
+   {id:'s2',s:'drukmaak',x:270,y:240,lab:'S2',nu:['3','4'],in:'c',k:'S2'},
+   {id:'km2h',s:'maak',x:370,y:240,lab:'KM2',nu:['13','14'],in:'c',k:'KM2'},
+   {id:'km2v',s:'verbreek',x:70,y:350,lab:'KM2',nu:['21','22'],in:'a',k:'KM2',slot:3,opt:['verbreek','maak','therm9596','drukverbreek'],why:'Het verbreekcontact 21-22 van KM2 staat in de tak van KM1. Draait de motor linksom, dan kan KM1 niet aantrekken. Dat heet vergrendeling.'},
+   {id:'km1sp',s:'spoel',x:70,y:450,lab:'KM1',nu:['A1','A2'],in:'a3',k:'KM1'},
+   {id:'km1v',s:'verbreek',x:270,y:350,lab:'KM1',nu:['21','22'],in:'bb',k:'KM1'},
+   {id:'km2sp',s:'spoel',x:270,y:450,lab:'KM2',nu:['A1','A2'],in:'b3',k:'KM2',slot:4,opt:['spoel','tijdspoel','afvalspoel','lamp'],why:'A1 en A2 horen bij de spoel van KM2, de magneetschakelaar voor linksom.'},
+  ],
+  sim:st=>{const c=!st.F2&&!st.S0;const k1=c&&(st.S1||st.KM1)&&!st.KM2,k2=c&&(st.S2||st.KM2)&&!st.KM1;st.KM1=k1;st.KM2=k2&&!k1;
+   const a1=c&&st.S1,a2=c&&st.KM1,a=a1||a2,b1=c&&st.S2,b2=c&&st.KM2,bb=b1||b2;return{L:1,b:!st.F2,c,a1,a2,a,a3:a&&!st.KM2,b1,b2,bb,b3:bb&&!st.KM1}},
+  knoppen:[['S1','Rechtsom S1','druk'],['S2','Linksom S2','druk'],['S0','Stop S0','druk','rood'],['F2','F2 te warm','schakel','rood']],
+  lampjes:st=>[['Motor rechtsom',st.KM1],['Motor linksom',st.KM2]],
+  vs:[
+   {v:'De motor draait rechtsom. Je drukt op linksom (S2). Wat gebeurt er?',o:[['Niks. KM2 kan niet aantrekken zolang KM1 aan is.',1],['De motor schakelt meteen om naar linksom.',0],['KM1 en KM2 zijn allebei aan.',0]],uit:'Het verbreekcontact 21-22 van KM1 staat open in de tak van KM2. Zo kunnen KM1 en KM2 nooit tegelijk aan. In de hoofdstroom zou dat kortsluiting geven.',demo:[{S1:true},{S1:false},{S2:true},{S2:false}]},
+   {v:'Hoe laat je de motor van rechtsom naar linksom draaien?',o:[['Eerst op stop drukken, daarna op linksom.',1],['Gewoon op linksom drukken.',0],['Rechtsom en linksom tegelijk indrukken.',0]],uit:'Met S0 valt KM1 af. Dan sluit 21-22 van KM1 weer, en kan KM2 aantrekken als je op S2 drukt.',demo:[{S1:true},{S1:false},{S0:true},{S0:false},{S2:true},{S2:false}]},
+  ]},
+ {id:'tweeplek',t:'Bedienen vanaf twee plekken',sub:'Twee stopknoppen, twee startknoppen en een lamp',w:440,h:640,
+  draad:[[30,20,410,20,'L'],[30,620,410,620],[110,20,110,40,'L'],[110,120,110,130,'b'],[110,210,110,220,'c1'],[110,300,110,310,'c'],[110,310,310,310,'c'],[110,310,110,320,'c'],[210,310,210,320,'c'],[310,310,310,320,'c'],
+   [110,400,110,410,'p2'],[210,400,210,410,'p4'],[310,400,310,410,'pk'],[110,410,310,410,'e'],[110,410,110,440,'e'],[110,520,110,620],
+   [390,20,390,440,'L'],[390,520,390,530,'g'],[390,610,390,620]],
+  tekst:[[30,14,'L1'],[30,636,'N']],
+  items:[
+   {id:'f2',s:'therm9596',x:110,y:40,lab:'F2',nu:['95','96'],in:'L',k:'F2'},
+   {id:'s1',s:'drukverbreek',x:110,y:130,lab:'S1 RD',nu:['1','2'],in:'b',k:'S1'},
+   {id:'s3',s:'drukverbreek',x:110,y:220,lab:'S3 RD',nu:['1','2'],in:'c1',k:'S3',slot:0,opt:['drukverbreek','drukmaak','verbreek','noodstop'],why:'Een tweede stopknop zet je in serie met de eerste. Drukt iemand op een van beide, dan valt KM1 af.'},
+   {id:'s2',s:'drukmaak',x:110,y:320,lab:'S2 GN',nu:['3','4'],in:'c',k:'S2'},
+   {id:'s4',s:'drukmaak',x:210,y:320,lab:'S4 GN',nu:['3','4'],in:'c',k:'S4',slot:1,opt:['drukmaak','drukverbreek','maak','draai'],why:'Een tweede startknop zet je parallel aan de eerste. Dan start de motor vanaf beide plekken.'},
+   {id:'km13',s:'maak',x:310,y:320,lab:'KM1',nu:['13','14'],in:'c',k:'KM1',slot:2,opt:['maak','verbreek','drukmaak','therm9798'],why:'Het maakcontact 13-14 van KM1 staat parallel aan beide startknoppen. Dat is de zelfhouding.'},
+   {id:'spoel',s:'spoel',x:110,y:440,lab:'KM1',nu:['A1','A2'],in:'e',k:'KM1'},
+   {id:'km23',s:'maak',x:390,y:440,lab:'KM1',nu:['23','24'],in:'L',k:'KM1',slot:3,opt:['maak','verbreek','hoofdcontact','sensor'],why:'Een tweede maakcontact van KM1, met 23-24. Het sluit als KM1 aantrekt en zet de lamp aan.'},
+   {id:'h2',s:'lamp',x:390,y:530,lab:'H2 GN',in:'g',k:'KM1',slot:4,opt:['lamp','motor','klem','spoel'],why:'H2 is een groene signaallamp. Hij brandt als de motor draait.'},
+  ],
+  sim:st=>{const c1=!st.F2&&!st.S1,c=c1&&!st.S3;st.KM1=c&&(st.S2||st.S4||st.KM1);const p2=c&&st.S2,p4=c&&st.S4,pk=c&&st.KM1;return{L:1,b:!st.F2,c1,c,p2,p4,pk,e:p2||p4||pk,g:st.KM1}},
+  knoppen:[['S2','Start S2 plek 1','druk'],['S4','Start S4 plek 2','druk'],['S1','Stop S1 plek 1','druk','rood'],['S3','Stop S3 plek 2','druk','rood'],['F2','F2 te warm','schakel','rood']],
+  lampjes:st=>[['KM1 aan',st.KM1],['H2 brandt',st.KM1]],
+  vs:[
+   {v:'De motor is gestart met S2 op plek 1. Op plek 2 drukt iemand op stop (S3). Wat doet de motor?',o:[['Hij stopt, want S3 staat in serie met S1.',1],['Hij draait door, want hij is op plek 1 gestart.',0],['Hij stopt pas als je ook S1 indrukt.',0]],uit:'De stopknoppen staan in serie. Gaat er één open, dan krijgt de spoel van KM1 geen spanning meer.',demo:[{S2:true},{S2:false},{S3:true},{S3:false}]},
+   {v:'Je start de motor met S4 op plek 2. Wat doet de groene lamp H2?',o:[['Hij gaat branden en blijft aan, via contact 23-24 van KM1.',1],['Hij brandt alleen zolang je S4 ingedrukt houdt.',0],['Hij blijft uit, want de lamp hoort bij plek 1.',0]],uit:'KM1 trekt aan en blijft aan door de zelfhouding. Daardoor sluit ook 23-24, en de lamp brandt zolang de motor draait.',demo:[{S4:true},{S4:false}]},
+  ]},
 ];
 
 // =================== STORINGEN ===================
@@ -462,7 +510,7 @@ go.thuis=()=>{
 let LR;
 go.leer=()=>{
  app.innerHTML=kop('Leer de symbolen')+`<div class="lijst">${GROEPEN.map(g=>{const gek=g.ids.filter(id=>isGekend(data.sym[id])).length;
-  return `<button class="rij" data-go="leerStart" data-arg="${g.id}">${svg(g.ids[0])}<div class="t"><b>${g.t}</b><span>${g.sub}</span><br><span class="label ${data.groep[g.id]?'gekend':'nieuw'}">${data.groep[g.id]?'Gedaan, '+gek+' van '+g.ids.length+' zitten erin':g.ids.length+' symbolen'}</span></div><span class="pijl">›</span></button>`}).join('')}</div>
+  return `<button class="rij" data-go="leerStart" data-arg="${g.id}">${svg(g.ids[0])}<div class="t"><b>${g.t}</b><span>${g.sub}</span><br><span class="label ${data.groep[g.id]?'gekend':'nieuw'}">${data.groep[g.id]?'Gedaan, '+gek+' van '+g.ids.length+(gek===1?' zit erin':' zitten erin'):g.ids.length+' symbolen'}</span></div><span class="pijl">›</span></button>`}).join('')}</div>
  <p class="tip">Kijk eerst rustig alle kaarten. Daarna check je jezelf met memory.</p>
  <button class="knop zacht" style="margin-top:12px" data-go="spiek">Bekijk alle ${SYM_IDS.length} symbolen</button>`;
  bovenaan();
@@ -496,7 +544,7 @@ function memStart(ids,groep){
 const memTijd=()=>{const s=Math.floor((Date.now()-M.start)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function memTeken(){
  app.innerHTML=kop('Check '+M.groep.t.toLowerCase(),'leer')+`<div class="teller"><span>Zetten ${M.zetten}</span><span id="tijd">${memTijd()}</span></div>
- <div class="mem">${M.kaarten.map((k,i)=>{const zicht=M.open.includes(i)||M.klaar.has(k.id);const cls=M.klaar.has(k.id)?'kaart klaar':zicht?'kaart open':'kaart';
+ <div class="mem"${M.kaarten.length===8?' style="grid-template-columns:repeat(4,minmax(0,1fr))"':''}>${M.kaarten.map((k,i)=>{const zicht=M.open.includes(i)||M.klaar.has(k.id);const cls=M.klaar.has(k.id)?'kaart klaar':zicht?'kaart open':'kaart';
   return `<button class="${cls}" data-go="memKlik" data-arg="${i}" aria-label="${zicht?SYM[k.id].n:'Dichte kaart'}">${zicht?(k.soort==='sym'?svg(k.id):SYM[k.id].n):'?'}</button>`}).join('')}</div>
  <p class="tip">Draai twee kaarten om. Hoort het symbool bij de naam, dan blijven ze liggen.</p>`;
 }
@@ -747,9 +795,9 @@ go.beginscherm=()=>{
  bovenaan();
 };
 go.liever=()=>{try{localStorage.setItem('stroomstoot-browser','1')}catch(e){}go.thuis()};
-go.schermInfo=()=>{
- const ios=isIOS(),inApp=isApp();
- app.innerHTML=kop('Op je beginscherm',inApp?'over':'thuis')+`<div class="uitlegblok"><h3>Waarom niet in de browser?</h3><p>Je browser ziet Stroomstoot als een gewone website. ${ios?'Open je hem een week niet, dan mag je iPhone je voortgang wissen.':'Raakt je telefoon vol, dan mag je browser je voortgang opruimen.'} Wis je je geschiedenis, dan ben je ook alles kwijt. En voor het examen telt juist wat je over een paar weken hebt opgebouwd.</p><p>Op je beginscherm werkt Stroomstoot als een echte app. Je voortgang blijft dan bewaard, ook als je hem een tijdje niet opent.</p></div>
+go.schermInfo=van=>{
+ const ios=isIOS();
+ app.innerHTML=kop('Op je beginscherm',van==='over'?'over':'thuis')+`<div class="uitlegblok"><h3>Waarom niet in de browser?</h3><p>Je browser ziet Stroomstoot als een gewone website. ${ios?'Open je hem een week niet, dan mag je iPhone je voortgang wissen.':'Raakt je telefoon vol, dan mag je browser je voortgang opruimen.'} Wis je je geschiedenis, dan ben je ook alles kwijt. En voor het examen telt juist wat je over een paar weken hebt opgebouwd.</p><p>Op je beginscherm werkt Stroomstoot als een echte app. Je voortgang blijft dan bewaard, ook als je hem een tijdje niet opent.</p></div>
  <h3 style="font-family:Barlow;font-size:24px;margin:18px 0 0">Zo doe je het</h3>${beginschermStappen()}
  ${ios?`<div class="uitlegblok"><h3>Al geoefend in de browser?</h3><p>Op een iPhone gaat je voortgang niet vanzelf mee naar de app op je beginscherm. Maak daarom eerst een back-up. Open daarna Stroomstoot vanaf je beginscherm en zet de back-up terug bij Over Stroomstoot.</p><button class="knop zacht" data-go="backup" data-arg="schermInfo">Maak eerst een back-up</button></div>`:'<p class="tip">Je voortgang gaat vanzelf mee naar de app op je beginscherm.</p>'}`;
  bovenaan();
@@ -757,7 +805,7 @@ go.schermInfo=()=>{
 go.over=()=>{
  app.innerHTML=kop('Over Stroomstoot')+`<div class="welkom" style="padding-top:4px">${appLogo('groot')}<p>${WAT}</p></div>
  <div class="lijst">
-  <button class="rij" data-go="schermInfo"><div class="t"><b>Zet Stroomstoot op je beginscherm</b><span>Dan werkt hij als een echte app.</span></div><span class="pijl">›</span></button>
+  <button class="rij" data-go="schermInfo" data-arg="over"><div class="t"><b>Zet Stroomstoot op je beginscherm</b><span>Dan werkt hij als een echte app.</span></div><span class="pijl">›</span></button>
   <button class="rij" data-go="backup" data-arg="over"><div class="t"><b>Back-up</b><span>Voor als je een nieuwe telefoon krijgt.</span></div><span class="pijl">›</span></button>
  </div>
  <div class="uitlegblok"><h3>Privacy</h3><p>Alles wat je doet, blijft op je eigen telefoon. Geen account, geen reclame, geen AI. De website staat bij GitHub. Zoals bij elke website kan GitHub zien dat de pagina wordt geopend, maar niet wat je in Stroomstoot doet.</p><p>Verwijder je de app of je browsergegevens, dan is je voortgang weg. Maak dus af en toe een back-up.</p></div>

@@ -1,5 +1,5 @@
-// Stroomstoot offline-hulpje. Versie 20261203234208
-const C="stroomstoot-20261203234208";
+// Stroomstoot offline-hulpje. Versie 20261203234754
+const C="stroomstoot-20261203234754";
 const FILES=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","fonts/Baloo2.ttf","fonts/BarlowCondensed-Bold.ttf","fonts/BarlowCondensed-SemiBold.ttf"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim();});
