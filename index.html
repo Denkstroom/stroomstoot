@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Stroomstoot">
 <style>
-@font-face{font-family:Caveat;src:url(fonts/Caveat.ttf)}
+@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-Bold.ttf);font-weight:700}
+@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-SemiBold.ttf);font-weight:600}
 @font-face{font-family:Baloo;src:url(fonts/Baloo2.ttf)}
 :root{color-scheme:light;--bg:#faf9f7;--card:#ffffff;--grey:#eef3f2;--ink:#0f3b31;--soft:#4f6b6f;--main:#007a60;--onmain:#ffffff;--acc:#d6eee5;--peach:#fae1cd;--ortx:#8a3d0c;--or:#e0691f;--onor:#ffffff;--sh:rgba(15,59,49,.08);--slot:#f4f7f6;--slotlijn:#9fb3b0;--rug:#007a60;--onrug:#ffffff}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0c2420;--card:#153a32;--grey:#1f4a40;--ink:#f4f2ee;--soft:#a9c6bd;--main:#9fdcc6;--onmain:#0c2420;--acc:#285a4d;--peach:#4a3122;--ortx:#fad3b4;--or:#f2a066;--onor:#0c2420;--sh:rgba(0,0,0,.28);--slot:#1f4a40;--slotlijn:#6f988d;--rug:#3b7d6c;--onrug:#f4f2ee}
@@ -19,7 +20,7 @@
 html,body{background:var(--bg);color:var(--ink);font-family:Baloo,system-ui,sans-serif;font-size:17px;line-height:1.4}
 #app{max-width:480px;margin:0 auto;min-height:100vh;padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 28px)}
 .kop{height:44px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.kop h1{font-family:Caveat;font-size:34px;font-weight:700;line-height:1;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kop h1{font-family:Barlow;font-weight:700;font-size:29px;font-weight:700;line-height:1;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rond{width:44px;height:44px;flex:0 0 44px;border-radius:99px;border:0;background:var(--grey);color:var(--ink);font-size:24px;font-family:Baloo;cursor:pointer;display:flex;align-items:center;justify-content:center}
 button{font-family:Baloo;font-size:17px;cursor:pointer;color:inherit}
 .knop{border:0;border-radius:99px;padding:12px 20px;min-height:48px;background:var(--main);color:var(--onmain);width:100%;font-weight:600}
@@ -33,7 +34,7 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .groet{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
 .logo{width:56px;height:56px;border-radius:99px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:0 0 56px}
 .logo svg,.stap .ic svg{width:30px;height:40px}
-.groet h1{font-family:Caveat;font-size:40px;line-height:1}
+.groet h1{font-family:Barlow;font-weight:700;font-size:34px;line-height:1}
 .groet p{color:var(--soft);font-size:15px}
 .route{display:flex;flex-direction:column;gap:12px;position:relative}
 .route:before{content:"";position:absolute;left:43px;top:30px;bottom:30px;width:3px;background:var(--acc);border-radius:3px}
@@ -41,7 +42,7 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .stap .ic{width:52px;height:52px;flex:0 0 52px;border-radius:99px;background:var(--acc);display:flex;align-items:center;justify-content:center}
 .stap .t{flex:1}
 .stap .w{font-size:13px;color:var(--soft)}
-.stap b{display:block;font-family:Caveat;font-size:28px;line-height:1;font-weight:700}
+.stap b{display:block;font-family:Barlow;font-weight:700;font-size:24px;line-height:1;font-weight:700}
 .stap p{font-size:14.5px;color:var(--soft);line-height:1.3;margin:3px 0 6px}
 .stap .stand{font-size:13.5px;font-weight:600}
 .stap .open{position:absolute;inset:0;border:0;background:none;border-radius:22px}
@@ -60,15 +61,15 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .vrij .vt{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:15px}.vrij .vt span{color:var(--soft);white-space:nowrap}
 .blokken{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 .uitlegblok{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 2px 8px var(--sh);margin:14px 0}
-.uitlegblok h3{font-family:Caveat;font-size:28px;line-height:1.05;margin-bottom:4px}.uitlegblok p{font-size:15.5px;margin-bottom:10px}
-.welkom{text-align:center;padding:24px 4px 8px}.welkom h1{font-family:Caveat;font-size:42px;line-height:1.05;margin-bottom:8px}.welkom p{color:var(--soft);margin-bottom:10px}
+.uitlegblok h3{font-family:Barlow;font-weight:700;font-size:24px;line-height:1.05;margin-bottom:4px}.uitlegblok p{font-size:15.5px;margin-bottom:10px}
+.welkom{text-align:center;padding:24px 4px 8px}.welkom h1{font-family:Barlow;font-weight:700;font-size:36px;line-height:1.05;margin-bottom:8px}.welkom p{color:var(--soft);margin-bottom:10px}
 .gate{list-style:none;display:flex;flex-direction:column;gap:10px;margin:16px 0}
 .gate li{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 2px 8px var(--sh);font-size:16px}
 .gate .nr{width:30px;height:30px;flex:0 0 30px;border-radius:99px;background:var(--or);color:var(--onor);display:flex;align-items:center;justify-content:center;font-weight:700}
 .gate .gi{width:36px;height:36px;flex:0 0 36px;display:flex;align-items:center;justify-content:center}.gate .gi svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gate .gi .applogo{width:34px;height:34px;flex-basis:34px;border-radius:10px}.gate .gi .applogo svg{width:26px;height:26px}
 .uitlegkaart{background:var(--card);border-radius:26px;box-shadow:0 4px 14px var(--sh);padding:26px 20px;text-align:center;margin:8px 0 14px;min-height:330px}
 .uitlegkaart .ic{width:96px;height:96px;border-radius:99px;background:var(--acc);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}.uitlegkaart .ic svg{width:52px;height:70px}
-.uitlegkaart .w{font-size:14px;color:var(--soft)}.uitlegkaart h2{font-family:Caveat;font-size:38px;line-height:1.05;margin:2px 0 10px}.uitlegkaart p{font-size:16.5px;line-height:1.45}
+.uitlegkaart .w{font-size:14px;color:var(--soft)}.uitlegkaart h2{font-family:Barlow;font-weight:700;font-size:33px;line-height:1.05;margin:2px 0 10px}.uitlegkaart p{font-size:16.5px;line-height:1.45}
 .onderaan{margin-top:16px;display:flex;flex-direction:column;gap:10px}
 /* algemeen */
 .teller{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:8px}
@@ -86,10 +87,10 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .symoptie.fout{background:var(--peach)}
 .uitleg{font-size:15.5px;margin:14px 2px 12px;line-height:1.4}
 .uitleg .tip{display:block;margin-top:6px;color:var(--soft)}
-.uitleg.ok b{color:var(--main)}.uitleg.nee b{color:var(--or)}
+.uitleg b{font-family:Barlow;font-weight:700;font-size:1.12em}.uitleg.ok b{color:var(--main)}.uitleg.nee b{color:var(--or)}
 .reeks{color:var(--or);font-size:14px;text-align:right}
 .einde{text-align:center;padding:24px 6px}
-.einde h2{font-family:Caveat;font-size:44px;line-height:1.05;margin-bottom:8px}
+.einde h2{font-family:Barlow;font-weight:700;font-size:38px;line-height:1.05;margin-bottom:8px}
 .einde p{margin-bottom:18px}
 .tip{font-size:14px;color:var(--soft);margin-top:10px}
 .lijst{display:flex;flex-direction:column;gap:10px}
@@ -103,7 +104,7 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 /* leren */
 .flits{background:var(--card);border-radius:26px;box-shadow:0 4px 14px var(--sh);padding:22px 20px;text-align:center;margin-bottom:14px}
 .flits svg{width:130px;height:174px;display:block;margin:0 auto 8px}
-.flits h2{font-family:Caveat;font-size:36px;line-height:1.05;margin-bottom:6px}
+.flits h2{font-family:Barlow;font-weight:700;font-size:31px;line-height:1.05;margin-bottom:6px}
 .flits p{font-size:16px;line-height:1.4;color:var(--soft)}
 .stipjes{display:flex;gap:6px;justify-content:center;margin:4px 0 14px}
 .stipjes i{width:8px;height:8px;border-radius:99px;background:var(--grey)}.stipjes i.nu{background:var(--main)}
@@ -113,14 +114,14 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .spiek b{display:block}.spiek span{font-size:14px;color:var(--soft)}
 /* memory */
 .mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.kaart{border:0;border-radius:16px;height:96px;background:var(--rug);color:var(--onrug);font-family:Caveat;font-size:30px;display:flex;align-items:center;justify-content:center;padding:6px}
+.kaart{border:0;border-radius:16px;height:96px;background:var(--rug);color:var(--onrug);font-family:Barlow;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;padding:6px}
 .kaart.open{background:var(--card);color:var(--ink);box-shadow:0 2px 8px var(--sh);font-family:Baloo;font-size:13px;line-height:1.2}
 .kaart.klaar{background:var(--acc);color:var(--ink);font-family:Baloo;font-size:13px;line-height:1.2}
 .kaart svg{width:48px;height:64px}
 /* schema */
 .schema{background:var(--card);border-radius:20px;box-shadow:0 4px 14px var(--sh);padding:8px;margin-bottom:12px}
 .schema svg{width:100%;height:auto;display:block;max-height:50vh}
-.schema text{font-family:Baloo;font-size:13px;fill:currentColor;stroke:none}
+.schema text{font-family:Barlow;font-weight:600;font-size:14px;fill:currentColor;stroke:none}
 .simknoppen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .simknop{border:0;border-radius:99px;min-height:52px;padding:8px 12px;background:var(--acc);color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .simknop.aan{background:var(--or);color:var(--onor)}
@@ -129,7 +130,7 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .status span{border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;background:var(--grey);color:var(--soft)}
 .status span.aan{background:var(--or);color:var(--onor)}
 .voorspel{background:var(--card);border-radius:22px;box-shadow:0 4px 14px var(--sh);padding:16px;margin-bottom:12px}
-.voorspel .kopje{font-family:Caveat;font-size:26px;line-height:1;margin-bottom:6px}
+.voorspel .kopje{font-family:Barlow;font-weight:700;font-size:22px;line-height:1;margin-bottom:6px}
 /* storing */
 .smido{display:flex;gap:6px;margin-bottom:12px}
 .smido div{flex:1;border-radius:99px;background:var(--grey);text-align:center;padding:5px 0;font-weight:700;font-size:15px;color:var(--soft)}
@@ -139,7 +140,7 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 .kees{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
 .kees .gezicht{width:48px;height:48px;flex:0 0 48px;border-radius:99px;background:var(--peach);display:flex;align-items:center;justify-content:center}
 .kees .ballon{background:var(--peach);color:var(--ortx);border-radius:4px 20px 20px 20px;padding:10px 14px;font-size:15.5px;line-height:1.35}
-.stapnaam{font-family:Caveat;font-size:28px;line-height:1;margin-bottom:4px}
+.stapnaam{font-family:Barlow;font-weight:700;font-size:24px;line-height:1;margin-bottom:4px}
 @keyframes schud{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .schud{animation:schud .3s}
 @media (prefers-reduced-motion:reduce){.schud{animation:none}}
@@ -587,7 +588,7 @@ function schemaSVG(s,nu,sim){
    const x0=Math.min(...xs)-28,x1=Math.max(...xs)+28,actief=it.slot===nu;
    const kl=actief?'var(--or)':'var(--slotlijn)';
    xs.forEach(x=>o+=L(x,it.y,x,it.y+4)+L(x,it.y+76,x,it.y+80));
-   o+=`<rect x="${x0}" y="${it.y+4}" width="${x1-x0}" height="72" rx="10" style="stroke:${kl};fill:${actief?'var(--peach)':'var(--slot)'}" stroke-dasharray="6 5"/><text x="${(x0+x1)/2}" y="${it.y+50}" text-anchor="middle" style="font-size:30px;fill:${kl};font-family:Caveat">?</text>`;
+   o+=`<rect x="${x0}" y="${it.y+4}" width="${x1-x0}" height="72" rx="10" style="stroke:${kl};fill:${actief?'var(--peach)':'var(--slot)'}" stroke-dasharray="6 5"/><text x="${(x0+x1)/2}" y="${it.y+50}" text-anchor="middle" style="font-size:30px;fill:${kl};font-family:Barlow;font-weight:700">?</text>`;
   } else {
    const a=sim&&it.k?!!sim.st[it.k]:false;
    xs.forEach(x=>o+=`<g transform="translate(${x-30},${it.y})" ${live(it.in)?'class="stroom"':''}>${SYM[it.s].s(a)}</g>`);
