@@ -13,9 +13,9 @@
 @font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-Bold.ttf);font-weight:700}
 @font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-SemiBold.ttf);font-weight:600}
 @font-face{font-family:Baloo;src:url(fonts/Baloo2.ttf)}
-:root{color-scheme:light;--bg:#faf9f7;--card:#ffffff;--grey:#eef3f2;--ink:#0f3b31;--soft:#4f6b6f;--main:#007a60;--onmain:#ffffff;--acc:#d6eee5;--peach:#fae1cd;--ortx:#8a3d0c;--or:#e0691f;--onor:#ffffff;--sh:rgba(15,59,49,.08);--slot:#f4f7f6;--slotlijn:#9fb3b0;--rug:#007a60;--onrug:#ffffff}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0c2420;--card:#153a32;--grey:#1f4a40;--ink:#f4f2ee;--soft:#a9c6bd;--main:#9fdcc6;--onmain:#0c2420;--acc:#285a4d;--peach:#4a3122;--ortx:#fad3b4;--or:#f2a066;--onor:#0c2420;--sh:rgba(0,0,0,.28);--slot:#1f4a40;--slotlijn:#6f988d;--rug:#3b7d6c;--onrug:#f4f2ee}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c2420;--card:#153a32;--grey:#1f4a40;--ink:#f4f2ee;--soft:#a9c6bd;--main:#9fdcc6;--onmain:#0c2420;--acc:#285a4d;--peach:#4a3122;--ortx:#fad3b4;--or:#f2a066;--onor:#0c2420;--sh:rgba(0,0,0,.28);--slot:#1f4a40;--slotlijn:#6f988d;--rug:#3b7d6c;--onrug:#f4f2ee}}
+:root{color-scheme:light;--water:#d3e8ef;--rivier:#8cc0d3;--rivtx:#2d6f86;--bg:#faf9f7;--card:#ffffff;--grey:#eef3f2;--ink:#0f3b31;--soft:#4f6b6f;--main:#007a60;--onmain:#ffffff;--acc:#d6eee5;--peach:#fae1cd;--ortx:#8a3d0c;--or:#e0691f;--onor:#ffffff;--sh:rgba(15,59,49,.08);--slot:#f4f7f6;--slotlijn:#9fb3b0;--rug:#007a60;--onrug:#ffffff}
+:root[data-theme=dark]{color-scheme:dark;--water:#163d45;--rivier:#2c6878;--rivtx:#9fd0e0;--bg:#0c2420;--card:#153a32;--grey:#1f4a40;--ink:#f4f2ee;--soft:#a9c6bd;--main:#9fdcc6;--onmain:#0c2420;--acc:#285a4d;--peach:#4a3122;--ortx:#fad3b4;--or:#f2a066;--onor:#0c2420;--sh:rgba(0,0,0,.28);--slot:#1f4a40;--slotlijn:#6f988d;--rug:#3b7d6c;--onrug:#f4f2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--water:#163d45;--rivier:#2c6878;--rivtx:#9fd0e0;--bg:#0c2420;--card:#153a32;--grey:#1f4a40;--ink:#f4f2ee;--soft:#a9c6bd;--main:#9fdcc6;--onmain:#0c2420;--acc:#285a4d;--peach:#4a3122;--ortx:#fad3b4;--or:#f2a066;--onor:#0c2420;--sh:rgba(0,0,0,.28);--slot:#1f4a40;--slotlijn:#6f988d;--rug:#3b7d6c;--onrug:#f4f2ee}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{background:var(--bg);color:var(--ink);font-family:Baloo,system-ui,sans-serif;font-size:17px;line-height:1.4}
 #app{max-width:480px;margin:0 auto;min-height:100vh;padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 28px)}
@@ -23,6 +23,15 @@ html,body{background:var(--bg);color:var(--ink);font-family:Baloo,system-ui,sans
 .kop h1{font-family:Barlow;font-weight:700;font-size:29px;font-weight:700;line-height:1;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rond{width:44px;height:44px;flex:0 0 44px;border-radius:99px;border:0;background:var(--grey);color:var(--ink);font-size:24px;font-family:Baloo;cursor:pointer;display:flex;align-items:center;justify-content:center}
 button{font-family:Baloo;font-size:17px;cursor:pointer;color:inherit}
+.nieuw-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.nieuw{background:var(--card);color:var(--ink);border-radius:26px;padding:28px 22px 16px;width:100%;max-width:360px;max-height:calc(100dvh - 32px);overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.nieuw .applogo{margin:0 auto}
+.nieuw h2{font-family:Barlow;font-weight:700;font-size:30px;line-height:1.05;text-align:center;margin:0}
+.nieuw ul{list-style:none;margin:4px 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.nieuw li{display:flex;gap:14px;align-items:center;font-size:15px;line-height:1.4}
+.nieuw li .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--acc);font-size:24px}
+.nieuw li .ic svg{width:26px;height:34px;stroke-width:3.4}
+.nieuw .v{text-align:center;margin:0;color:var(--soft);font-size:13px}
 .knop{border:0;border-radius:99px;padding:12px 20px;min-height:48px;background:var(--main);color:var(--onmain);width:100%;font-weight:600}
 .knop.zacht{background:var(--acc);color:var(--ink)}
 .knoprij{display:flex;gap:10px}.knoprij .knop{flex:1}
@@ -144,6 +153,36 @@ svg.sym text{fill:currentColor;stroke:none;font-family:Baloo}
 @keyframes schud{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .schud{animation:schud .3s}
 @media (prefers-reduced-motion:reduce){.schud{animation:none}}
+/* kop met knopje rechts */
+.mini{border:0;border-radius:99px;background:var(--grey);color:var(--ink);font-size:13.5px;font-weight:600;padding:7px 13px;white-space:nowrap;flex:0 0 auto}
+/* stroomstad */
+.kaartje{background:var(--water);border-radius:22px;padding:8px;margin-bottom:12px}
+.kaartje.schema{background:var(--card);box-shadow:0 4px 14px var(--sh)}
+.kaartje svg{width:100%;height:auto;max-height:46vh;display:block;margin:0 auto;stroke-width:2.4}
+.kaartje text{fill:var(--ink);stroke:none;font-family:Baloo}
+.kaartje text.lab{font-family:Barlow;font-weight:700;font-size:18px;stroke:var(--water);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.kaartje.schema text.lab{stroke:var(--card)}
+.kaartje text.riv{fill:var(--rivtx);font-size:14px;font-family:Barlow;font-weight:600}
+.kaartje text.nr{font-size:12px;fill:var(--soft)}
+.vkop{font-family:Barlow;font-weight:700;font-size:29px;line-height:1.05;margin:2px 0 10px}
+.wie{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+.wie .gezicht{width:44px;height:44px;flex:0 0 44px;border-radius:99px;background:var(--peach);display:flex;align-items:center;justify-content:center;font-size:22px}
+.verhaal p{margin:0 0 8px;font-size:16px;line-height:1.45}
+.vplaatjes{display:flex;gap:10px}
+.vplaatjes .symoptie{flex:1 1 0;min-width:0;flex-direction:column;height:auto;padding:10px 6px;color:var(--ink)}
+.vplaatjes .symoptie svg{width:56px;height:76px}
+.vplaatjes .symoptie span{font-family:Barlow;font-weight:700;font-size:16px;line-height:1.1;margin-top:4px}
+.symoptie:disabled,.optie:disabled{cursor:default}.optie.fout:disabled,.symoptie.fout:disabled{opacity:.55}
+.ballon{background:var(--acc);border-radius:4px 22px 22px 22px;padding:12px 16px;font-size:15.5px;line-height:1.4}
+.ballon b{font-family:Barlow;font-size:21px}
+/* ezelsbrug */
+.ezelb{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+.ezelb .gezicht{width:44px;height:44px;flex:0 0 44px;border-radius:99px;background:var(--peach);display:flex;align-items:center;justify-content:center;font-size:22px}
+.ezelb .ballon{background:var(--peach);color:var(--ortx);flex:1}
+.ezelb .ballon b{font-size:18px;display:block}
+.ezelb .mini{margin-top:8px;background:var(--card);color:var(--ortx)}
+.ezelb textarea{width:100%;margin-top:8px;border:0;border-radius:16px;padding:10px 12px;font:inherit;font-size:15.5px;background:var(--card);color:var(--ink);resize:vertical;min-height:70px}
+.ezelb .rijtje{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -169,8 +208,8 @@ const SYM={
  drukverbreek:{n:'Drukknop (verbreekcontact)',u:'Opent zolang je erop drukt. Bijvoorbeeld de rode stopknop.',s:a=>verbC(a)+drukker(mV(a))},
  noodstop:{n:'Noodstop',u:'Paddenstoelknop met verbreekcontact die blijft vastzitten. Rode knop op een gele achtergrond.',s:a=>verbC(a)+`<path d="M3 31 A8 8 0 0 1 3 47 Z"/>`+L(3,39,mV(a),39,DASH)},
  draai:{n:'Draaischakelaar',u:'Handbediende schakelaar die je draait en die in zijn stand blijft staan.',s:a=>maakC(a)+`<path d="M3 32 L6 32 L6 46 L9 46"/>`+L(6,39,mM(a),39,DASH)},
- eind:{n:'Eindschakelaar (positieschakelaar)',u:'Schakelaar die wordt bediend door een bewegend deel van de machine, bijvoorbeeld een deur of een slede.',s:()=>maakC(false)+`<path d="M21 34 L13 37 L25 43"/>`},
- werkschakelaar:{n:'Werkschakelaar',u:'Schakelaar bij de machine waarmee je hem ter plekke veilig uitzet, bijvoorbeeld WS1.',s:()=>L(30,0,30,28)+`<circle cx="30" cy="58" r="4"/>`+L(28,54,16,24)+L(16,24,23,20)+L(30,62,30,80)},
+ eind:{n:'Eindschakelaar (positieschakelaar)',u:'Schakelaar die wordt bediend door een bewegend deel van de machine, bijvoorbeeld een deur of een slede.',s:a=>maakC(a)+`<path d="M21 34 L13 37 L25 43"/>`},
+ werkschakelaar:{n:'Werkschakelaar',u:'Schakelaar bij de machine waarmee je hem ter plekke veilig uitzet, bijvoorbeeld WS1.',s:a=>L(30,0,30,28)+`<circle cx="30" cy="58" r="4"/>`+(a?L(29,54,33,24)+L(33,24,40,24):L(28,54,16,24)+L(16,24,23,20))+L(30,62,30,80)},
  spoel:{n:'Spoel van relais of magneetschakelaar',u:'Krijgt de spoel spanning op A1 en A2, dan schakelen alle contacten van dat relais om.',s:a=>L(30,0,30,26)+`<rect x="12" y="26" width="36" height="28" style="fill:${a?'var(--peach)':'none'}"/>`+L(17,52,43,28)+L(30,54,30,80)},
  tijdspoel:{n:'Spoel tijdrelais, opkomvertraagd',u:'Het vakje met een kruis betekent opkomvertraagd (inschakelvertraging). De contacten schakelen pas na de ingestelde tijd om.',s:()=>L(30,0,30,26)+`<rect x="6" y="26" width="48" height="28"/>`+L(18,26,18,54)+L(6,26,18,54)+L(18,26,6,54)+L(26,52,50,28)+L(30,54,30,80)},
  afvalspoel:{n:'Spoel tijdrelais, afvalvertraagd',u:'Het zwarte vakje betekent afvalvertraagd (uitschakelvertraging). Haal je de spanning weg, dan vallen de contacten pas na de ingestelde tijd terug.',s:()=>L(30,0,30,26)+`<rect x="6" y="26" width="48" height="28"/><rect x="6" y="26" width="12" height="28" fill="currentColor"/>`+L(26,52,50,28)+L(30,54,30,80)},
@@ -272,6 +311,41 @@ const FEITTIP={
 // =================== SCHEMA'S ===================
 // draad: [x1,y1,x2,y2,stroomsleutel]  item: {s,x,y,lab,nu,in:stroomsleutel,k:bedieningssleutel}
 const SCHEMAS=[
+ {id:'m-knop',mini:1,t:'Knop en lamp',sub:'Stroom volgen, mini-schema 1',w:220,h:330,
+  draad:[[30,20,190,20,'L'],[30,310,190,310],[110,20,110,40,'L'],[110,120,110,150,'a'],[110,230,110,310,'a']],tekst:[[30,14,'L1'],[30,326,'N']],
+  items:[{id:'s1',s:'drukmaak',x:110,y:40,lab:'S1',nu:['3','4'],in:'L',k:'S1'},{id:'h1',s:'lamp',x:110,y:150,lab:'H1',in:'a',k:'H1'}],
+  sim:st=>{st.H1=!!st.S1;return{L:1,a:st.S1}},knoppen:[['S1','Druk S1','druk']],lampjes:st=>[['H1 brandt',st.H1]],
+  vs:[{v:'Je houdt S1 ingedrukt. Wat doet lamp H1?',o:[['H1 brandt.',1],['H1 blijft uit.',0],['H1 knippert.',0]],uit:'S1 is een drukknop met maakcontact. Druk je erop, dan sluit hij en loopt er stroom naar H1.',demo:[{S1:true}]},
+   {v:'En als je S1 weer loslaat?',o:[['H1 gaat uit.',1],['H1 blijft branden.',0],['H1 gaat feller branden.',0]],uit:'Een drukknop veert terug. Het contact gaat open en H1 gaat uit.',demo:[{S1:true},{S1:false}]}]},
+ {id:'m-stop',mini:1,t:'Stopknop en lamp',sub:'Stroom volgen, mini-schema 2',w:220,h:330,
+  draad:[[30,20,190,20,'L'],[30,310,190,310],[110,20,110,40,'L'],[110,120,110,150,'a'],[110,230,110,310,'a']],tekst:[[30,14,'L1'],[30,326,'N']],
+  items:[{id:'s1',s:'drukverbreek',x:110,y:40,lab:'S1',nu:['1','2'],in:'L',k:'S1'},{id:'h1',s:'lamp',x:110,y:150,lab:'H1',in:'a',k:'H1'}],
+  sim:st=>{st.H1=!st.S1;return{L:1,a:!st.S1}},knoppen:[['S1','Druk S1','druk','rood']],lampjes:st=>[['H1 brandt',st.H1]],
+  vs:[{v:'Niemand drukt op S1. Brandt H1?',o:[['Ja, H1 brandt.',1],['Nee, H1 is uit.',0]],uit:'S1 is een drukknop met verbreekcontact. In rust is hij dicht, dus de stroom kan erdoor.',demo:[{}]},
+   {v:'Je houdt S1 ingedrukt. Wat doet H1?',o:[['H1 gaat uit.',1],['H1 blijft branden.',0]],uit:'Druk je op een verbreekcontact, dan gaat hij open. De stroom kan er niet meer door.',demo:[{S1:true}]}]},
+ {id:'m-relais',mini:1,t:'Een relais zet de lamp aan',sub:'Stroom volgen, mini-schema 3',w:300,h:330,
+  draad:[[30,20,270,20,'L'],[30,310,270,310],[90,20,90,40,'L'],[90,120,90,150,'a'],[90,230,90,310,'a'],[220,20,220,40,'L'],[220,120,220,150,'b'],[220,230,220,310,'b']],tekst:[[30,14,'L1'],[30,326,'N']],
+  items:[{id:'s1',s:'drukmaak',x:90,y:40,lab:'S1',nu:['3','4'],in:'L',k:'S1'},{id:'k1',s:'spoel',x:90,y:150,lab:'K1',nu:['A1','A2'],in:'a',k:'K1'},{id:'k1c',s:'maak',x:220,y:40,lab:'K1',nu:['13','14'],in:'L',k:'K1'},{id:'h1',s:'lamp',x:220,y:150,lab:'H1',in:'b',k:'K1'}],
+  sim:st=>{st.K1=!!st.S1;return{L:1,a:st.S1,b:st.K1}},knoppen:[['S1','Druk S1','druk']],lampjes:st=>[['K1 aan',st.K1],['H1 brandt',st.K1]],
+  vs:[{v:'Je houdt S1 ingedrukt. Wat doet H1?',o:[['H1 brandt, via contact 13-14 van K1.',1],['H1 blijft uit, want S1 zit niet bij H1.',0],['Alleen spoel K1 gaat aan.',0]],uit:'S1 geeft de spoel van K1 stroom. Dan sluit het maakcontact 13-14 van K1, en dat zet H1 aan.',demo:[{S1:true}]},
+   {v:'Je laat S1 los. Wat doet H1?',o:[['H1 gaat uit.',1],['H1 blijft branden.',0]],uit:'Er is geen zelfhouding. Zonder S1 valt K1 af, en gaat 13-14 weer open.',demo:[{S1:true},{S1:false}]}]},
+ {id:'m-verbreek',mini:1,t:'Een relais zet de lamp uit',sub:'Stroom volgen, mini-schema 4',w:300,h:330,
+  draad:[[30,20,270,20,'L'],[30,310,270,310],[90,20,90,40,'L'],[90,120,90,150,'a'],[90,230,90,310,'a'],[220,20,220,40,'L'],[220,120,220,150,'b'],[220,230,220,310,'b']],tekst:[[30,14,'L1'],[30,326,'N']],
+  items:[{id:'s1',s:'drukmaak',x:90,y:40,lab:'S1',nu:['3','4'],in:'L',k:'S1'},{id:'k1',s:'spoel',x:90,y:150,lab:'K1',nu:['A1','A2'],in:'a',k:'K1'},{id:'k1c',s:'verbreek',x:220,y:40,lab:'K1',nu:['21','22'],in:'L',k:'K1'},{id:'h2',s:'lamp',x:220,y:150,lab:'H2',in:'b',k:'H2'}],
+  sim:st=>{st.K1=!!st.S1;st.H2=!st.K1;return{L:1,a:st.S1,b:st.H2}},knoppen:[['S1','Druk S1','druk']],lampjes:st=>[['K1 aan',st.K1],['H2 brandt',st.H2]],
+  vs:[{v:'Niemand drukt op S1. Wat doet H2?',o:[['H2 brandt.',1],['H2 is uit.',0]],uit:'K1 21-22 is een verbreekcontact. Zolang K1 geen stroom krijgt, is hij dicht en brandt H2.',demo:[{}]},
+   {v:'Je houdt S1 ingedrukt. Wat doet H2?',o:[['H2 gaat uit.',1],['H2 blijft branden.',0],['H2 gaat knipperen.',0]],uit:'K1 trekt aan, dus 21-22 gaat open. H2 gaat uit.',demo:[{S1:true}]}]},
+ {id:'m-serie',mini:1,t:'Twee knoppen achter elkaar',sub:'Stroom volgen, mini-schema 5',w:220,h:420,
+  draad:[[30,20,190,20,'L'],[30,400,190,400],[110,20,110,40,'L'],[110,120,110,130,'a'],[110,210,110,240,'b'],[110,320,110,400,'b']],tekst:[[30,14,'L1'],[30,416,'N']],
+  items:[{id:'s1',s:'drukmaak',x:110,y:40,lab:'S1',nu:['3','4'],in:'L',k:'S1'},{id:'s2',s:'drukmaak',x:110,y:130,lab:'S2',nu:['3','4'],in:'a',k:'S2'},{id:'h1',s:'lamp',x:110,y:240,lab:'H1',in:'b',k:'H1'}],
+  sim:st=>{st.H1=!!(st.S1&&st.S2);return{L:1,a:st.S1,b:st.H1}},knoppen:[['S1','Druk S1','druk'],['S2','Druk S2','druk']],lampjes:st=>[['H1 brandt',st.H1]],
+  vs:[{v:'Je drukt alleen op S1. Wat doet H1?',o:[['H1 blijft uit.',1],['H1 brandt.',0]],uit:'S1 en S2 staan achter elkaar (in serie). De stroom moet door allebei, dus S2 moet ook dicht.',demo:[{S1:true}]},
+   {v:'Je drukt S1 en S2 allebei in. Wat doet H1?',o:[['H1 brandt.',1],['H1 blijft uit.',0]],uit:'Allebei dicht, dus de weg is vrij. Zo werkt een tweehandsbediening: je moet allebei de knoppen indrukken.',demo:[{S1:true,S2:true}]}]},
+ {id:'m-parallel',mini:1,t:'Twee knoppen naast elkaar',sub:'Stroom volgen, mini-schema 6',w:300,h:330,
+  draad:[[30,20,270,20,'L'],[30,310,270,310],[150,20,150,30,'L'],[100,30,200,30,'L'],[100,30,100,40,'L'],[200,30,200,40,'L'],[100,120,100,130,'a1'],[200,120,200,130,'a2'],[100,130,200,130,'a'],[150,130,150,150,'a'],[150,230,150,310,'a']],tekst:[[30,14,'L1'],[30,326,'N']],
+  items:[{id:'s1',s:'drukmaak',x:100,y:40,lab:'S1',nu:['3','4'],in:'L',k:'S1'},{id:'s2',s:'drukmaak',x:200,y:40,lab:'S2',nu:['3','4'],in:'L',k:'S2'},{id:'h1',s:'lamp',x:150,y:150,lab:'H1',in:'a',k:'H1'}],
+  sim:st=>{st.H1=!!(st.S1||st.S2);return{L:1,a1:st.S1,a2:st.S2,a:st.H1}},knoppen:[['S1','Druk S1','druk'],['S2','Druk S2','druk']],lampjes:st=>[['H1 brandt',st.H1]],
+  vs:[{v:'Je drukt alleen op S2. Wat doet H1?',o:[['H1 brandt.',1],['H1 blijft uit.',0]],uit:'S1 en S2 staan naast elkaar (parallel). Eén van de twee is genoeg. Zo werken twee startknoppen op twee plekken.',demo:[{S2:true}]}]},
  {id:'startstop',t:'Start-stop motor',sub:'Stuurstroom met zelfhouding',w:340,h:520,
   draad:[[30,20,310,20,'L'],[30,500,310,500],[110,20,110,40,'L'],[110,120,110,130,'b'],[110,210,110,240,'c'],[110,230,210,230,'c'],[210,230,210,240,'c'],[110,320,110,340,'d1'],[210,320,210,340,'d2'],[110,340,210,340,'e'],[110,340,110,360,'e'],[110,440,110,500],[290,20,290,40,'L'],[290,120,290,410,'l2'],[290,490,290,500]],
   tekst:[[30,14,'L1'],[30,516,'N']],
@@ -434,7 +508,7 @@ const CASE_VOLGORDE=[];for(let i=0;i<Math.max(CASES.length,PRUTS.length);i++){if
 
 // =================== OPSLAG ===================
 const SLEUTEL='stroomstoot-v1';
-const leeg=()=>({sym:{},feit:{},groep:{},puzzel:{},lab:{},cases:{},memBest:null,dagen:[],welkom:false,t:0});
+const leeg=()=>({sym:{},feit:{},groep:{},puzzel:{},lab:{},cases:{},verhaal:{},ezel:{},memBest:null,dagen:[],welkom:false,t:0});
 let data=leeg();
 try{const d=JSON.parse(localStorage.getItem(SLEUTEL));if(d&&typeof d==='object')data=Object.assign(leeg(),d)}catch(e){}
 const bewaar=()=>{data.t=Date.now();try{localStorage.setItem(SLEUTEL,JSON.stringify(data))}catch(e){}};
@@ -461,7 +535,8 @@ const trek=(ids,bak,niet=new Set())=>{const pool=[];ids.forEach(id=>{if(niet.has
  if(!pool.length)return ids[Math.floor(Math.random()*ids.length)];return pool[Math.floor(Math.random()*pool.length)]};
 const klaarScore=()=>{const deel=(bak,ids)=>ids.reduce((a,id)=>a+Math.min((bak[id]&&bak[id].b)||0,3)/3,0)/ids.length;
  const labs=SCHEMAS.filter(s=>data.lab[s.id]).length/SCHEMAS.length,cases=ALLE_CASES.filter(c=>data.cases[c.id]!==undefined).length/ALLE_CASES.length;
- return Math.round(100*(0.4*deel(data.sym,SYM_IDS)+0.3*deel(data.feit,FEIT_IDS)+0.15*labs+0.15*cases))};
+ const verh=VERHALEN.filter(v=>data.verhaal[v.id]!==undefined).length/VERHALEN.length;
+ return Math.round(100*(0.35*deel(data.sym,SYM_IDS)+0.3*deel(data.feit,FEIT_IDS)+0.15*labs+0.15*cases+0.05*verh))};
 
 // =================== HULPJES ===================
 const $=s=>document.querySelector(s);
@@ -469,7 +544,7 @@ const app=$('#app');
 const meng=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const kies=(a,n)=>meng(a).slice(0,n);
 const een=a=>a[Math.floor(Math.random()*a.length)];
-const kop=(titel,terug='thuis')=>`<div class="kop"><button class="rond" data-go="${terug}" aria-label="Terug">‹</button><h1>${titel}</h1></div>`;
+const kop=(titel,terug='thuis',extra='')=>`<div class="kop"><button class="rond" data-go="${terug}" aria-label="Terug">‹</button><h1>${titel}</h1>${extra}</div>`;
 const GOED=['Lekker bezig, knapperd!','Raak!','Contact!','Kijk jou nou.','Zo, jij hebt opgelet.','Stroomt als een tierelier.','Helemaal geladen.'];
 const FOUT=['Oeps.','Nog even volhouden, hoor.','Je mag pas leuke mensen appen als je het goed hebt!','Kortsluitinkje.','Bijna! Volgende keer raak.'];
 const NOGSTEEDS=['Oelewapper, weet je deze nou nog niet?','Deze weer? Die gaat op een post-it op je koelkast.'];
@@ -480,35 +555,371 @@ let timers=[];const stopTimers=()=>{timers.forEach(clearTimeout);timers=[]};
 const go={};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){stopTimers();go[b.dataset.go](b.dataset.arg)}});
 
+
+// =================== EZELSBRUGGEN ===================
+const EZEL={
+ maak:'Een maakcontact moet het contact nog maken. Drie-vier, ik maak plezier!',
+ verbreek:'Een verbreekcontact zit al dicht en breekt open. Eén-twee, ik breek mee!',
+ wissel:'Een verbreek en een maak die één paaltje delen. Eindigt op 1 is het midden, op 2 de verbreekkant en op 4 de maakkant.',
+ hoofdcontact:'Het boogje is de spierbal van de brug. Spierballen betekent zware motorstroom, nummers 1 tot en met 6.',
+ drukmaak:'Drukken is contact, loslaten is weg. En een startknop is nooit rood.',
+ drukverbreek:'De rode stopknop laat iedereen door, tot jij erop drukt en de stroom de pas afsnijdt.',
+ noodstop:'De paddenstoel is giftig. Eén tik en alles ligt plat, tot je hem terugdraait.',
+ draai:'Drukken is even, draaien is blijven.',
+ eind:'De eindschakelaar zegt tot hier en niet verder. De machine duwt hem zelf in.',
+ werkschakelaar:'WS is de Werk-Stop. Werk je aan de machine, dan staat hij uit, met een slot erop.',
+ spoel:'De spoel is de brugwachter. Stroom op A1-A2, A van Aanzetten, en al zijn contacten draaien om.',
+ tijdspoel:'Het kruis is een kopje koffie van bovenaf. Eerst koffie, dan pas opstaan.',
+ afvalspoel:'Zwart vakje. Het licht is al uit, maar hij werkt nog even door, net als de ventilator op de wc.',
+ tijdcontact:'De parachute laat het contact langzaam landen. Langzaam betekent vertraagd.',
+ sensor:'Het ruitje is een oog. Hij ziet je aankomen zonder dat je hoeft aan te bellen. Staat er Fe bij, dan wil hij alleen ijzer.',
+ zekering:'De streep in het vakje is het draadje dat doorsmelt. Eén keer held, daarna de prullenbak.',
+ automaat:'Een zekering met een herstart. Klapt hij eruit, dan klik je hem gewoon terug.',
+ mbs:'Twee bewakers in één kastje. Eentje let op warmte, de ander (I>) op kortsluiting.',
+ thermisch:'Het trapje is een kachelelementje. Het zit bij de motor, met een hand op zijn voorhoofd.',
+ therm9596:'Bij 96 stopt de motor, bij 98 belt de brandweer.',
+ therm9798:'Bij 98 belt de brandweer. Dan gaat het storingslampje aan.',
+ motor:'De M van Motor, en 3~ betekent drie fasen wisselstroom. Drie golfjes tegelijk.',
+ fc:'Het gaspedaal van de motor. Andere frequentie, ander toerental.',
+ trafo:'Twee cirkels die elkaar knuffelen. De ene spanning gaat erin, een andere komt eruit.',
+ gelijkrichter:'Een ruit met een diode erin. Hij zet de wiebelende wisselspanning recht.',
+ condensator:'Twee plaatjes met een kier ertussen. Een spaarpot die even lading bewaart.',
+ diode:'Volg de pijl. Het streepje is de slagboom.',
+ weerstand:'Leeg vakje is een weerstand. Met een streep erdoor is het een zekering.',
+ lamp:'H van Hé, kijk eens!',
+ klem:'X1 is de X op de schatkaart. Daar ga je meten.',
+ pe:'Streep, stip, streep, en in het echt geel-groen. De reddingsboei van de installatie.',
+ aarde:'Een hark die de grond in prikt. Gaat er iets mis, dan mag de stroom hierheen.',
+ punt:'Geen stip, geen afslag. Met een stip zitten de draden aan elkaar vast.',
+ aders:'Tel de streepjes. Zoveel draden zitten er in de kabel.',
+};
+const ezelVan=id=>(data.ezel&&data.ezel[id])||EZEL[id]||'';
+
+// =================== STROOMSTAD (stap 1, ontdekken) ===================
+// Een plattegrond is gewoon een schema. Sleutel L staat altijd onder spanning.
+const KSYM={
+ // wisselcontact met het midden (31) boven, 34 links en 32 rechts onder
+ wisselK:a=>L(30,0,30,22)+`<circle cx="30" cy="22" r="2.6" fill="currentColor"/>`+(a?L(30,22,16,50):L(30,22,44,50))+L(16,52,16,64)+L(16,64,30,72)+L(30,72,30,80)+L(44,50,44,64)+L(44,50,38,50)+`<text x="36" y="16" style="font-size:11px">31</text><text x="0" y="62" style="font-size:11px">34</text><text x="48" y="66" style="font-size:11px">32</text>`,
+};
+const kol=(x,y,parts)=>{const d=[],it=[];for(const p of parts){if(Array.isArray(p)){d.push([x,y,x,y+p[1],p[0]]);y+=p[1]}else{it.push({x,y,...p});y+=80}}return{d,it}};
+const plak=(...k)=>({d:k.flatMap(a=>a.d),it:k.flatMap(a=>a.it)});
+
+function kaartSVG(V,st,schema){
+ const live=k=>k==='L'||(k&&!!st[k]);
+ let o=`<svg class="sym" viewBox="0 0 ${V.w} ${V.h}" role="img" aria-label="${schema?'Schema':'Plattegrond'} van ${V.t}">`;
+ if(!schema)(V.riv||[]).forEach(([y,n,rx,ry])=>{let p=`M0 ${y}`;for(let x=0;x<V.w;x+=46)p+=` Q${x+11} ${y-7} ${x+23} ${y} T${x+46} ${y}`;p+=` V${y+28}`;for(let x=V.w;x>0;x-=46)p+=` Q${x-11} ${y+21} ${x-23} ${y+28} T${x-46} ${y+28}`;o+=`<path d="${p}Z" style="fill:var(--rivier);stroke:none;opacity:.6"/><text x="${rx||V.rivx||8}" y="${ry||y-6}" class="riv">${n}</text>`});
+ V.d.forEach(([x1,y1,x2,y2,k,pe])=>o+=L(x1,y1,x2,y2,(live(k)?'style="stroke:var(--or);stroke-width:3.6"':'')+(pe?' stroke-dasharray="12 4 2 4"':'')));
+ (V.dots||[]).forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="4" fill="currentColor" style="stroke:none"/>`);
+ (V.aders||[]).forEach(([x,y])=>o+=[0,9,18].map(dy=>L(x-8,y+dy+5,x+8,y+dy-3)).join(''));
+ V.it.forEach(it=>{
+  const teken=KSYM[it.s]||SYM[it.s].s;
+  o+=`<g transform="translate(${it.x-30},${it.y})" ${live(it.in)?'class="stroom"':''}>${teken(!!st[it.k])}</g>`;
+  const lab=it.lab&&it.lab[schema?1:0];
+  if(lab){const lx=it.links?it.x-34:it.x+34,anc=it.links?'end':'start';lab.split('\n').forEach((r,i,a)=>o+=`<text x="${lx}" y="${it.y+46+(i-(a.length-1)/2)*17}" text-anchor="${anc}" class="lab">${r}</text>`)}
+  if(schema&&it.nu)o+=`<text x="${it.x+(it.links?-14:6)}" y="${it.y+12}" class="nr" text-anchor="${it.links?'end':'start'}">${it.nu[0]}</text><text x="${it.x+(it.links?-14:6)}" y="${it.y+77}" class="nr" text-anchor="${it.links?'end':'start'}">${it.nu[1]}</text>`;
+ });
+ (V.tekst||[]).forEach(([x,y,t,m,anc])=>{if(m==='k'&&schema||m==='s'&&!schema)return;o+=`<text x="${x}" y="${y}" class="lab" text-anchor="${anc||'middle'}">${t}</text>`});
+ if(!schema&&st.pos)o+=`<g transform="translate(${st.pos[0]},${st.pos[1]})"><circle r="15" style="fill:var(--or);stroke:var(--water);stroke-width:3"/><text y="6" text-anchor="middle" style="font-size:17px;stroke:none;fill:#fff">⚡</text></g>`;
+ return o+'</svg>';
+}
+
+// ---------- hoofdstuk 1: de Contactenbuurt ----------
+const K1=plak(
+ kol(70,30,[['L',150],{s:'hoofdcontact',k:'wak',in:'L',lab:['Grote brug','K1'],nu:['1','2']},['m',50],{s:'motor',k:'m',in:'m',lab:['Neef','M1']}]),
+ kol(190,30,[['L',40],{s:'verbreek',k:'wak',in:'L',lab:['Brug A','K1'],nu:['21','22']},['h2',190],{s:'lamp',k:'h2',in:'h2',lab:['H2','H2']},['h2',40]]),
+ kol(300,30,[['L',40],{s:'maak',k:'wak',in:'L',lab:['Brug B','K1'],nu:['13','14']},['b',60],{s:'wisselK',k:'om',in:'b',lab:['Wissel','K1']},['c',50],{s:'lamp',k:'h1',in:'c',lab:['H1','H1']},['h1',40]]),
+ kol(410,30,[['L',20],{s:'drukmaak',k:'sp',in:'L',lab:['Start','S1'],links:1},['sp',30],{s:'spoel',k:'sp',in:'sp',lab:['Brug-\nwachter','K1'],links:1,nu:['A1','A2']},['sp',220]]));
+// ---------- hoofdstuk 2: het Knoppenplein ----------
+const K2=plak(
+ kol(130,30,[['L',10],{s:'werkschakelaar',k:'a',in:'L',lab:['Slagboom','WS1']},['a',10],{s:'noodstop',k:'nood',in:'a',lab:['Paddenstoel','S0']},['b',10],{s:'drukverbreek',k:'stop',in:'b',lab:['Stop','S1'],nu:['1','2']},['c',10]]),
+ {d:[[130,310,230,310,'c'],[130,310,130,320,'c'],[230,310,230,320,'c'],[130,400,130,410,'d1'],[230,400,230,410,'d2'],[130,410,230,410,'e']],
+  it:[{s:'drukmaak',k:'s2',in:'c',x:130,y:320,lab:['Start','S2'],nu:['3','4'],links:1},{s:'maak',k:'wak',in:'c',x:230,y:320,lab:['K1','K1'],nu:['13','14']}]},
+ kol(130,410,[['e',10],{s:'eind',k:'f',in:'e',lab:['Deur','S4']},['f',10],{s:'spoel',k:'wak',in:'f',lab:['Brugwachter','K1'],nu:['A1','A2']},['f',30]]),
+ kol(370,30,[['L',170],{s:'draai',k:'draai',in:'L',lab:['Draaiknop','S3']},['g',140],{s:'lamp',k:'draai',in:'g',lab:['Lantaarn','H1']},['g',120]]));
+// ---------- hoofdstuk 3: het Relaiskantoor ----------
+const K3=plak(
+ kol(90,30,[['L',20],{s:'drukmaak',k:'s1',in:'L',lab:['Bel','S1']},['a1',40],{s:'spoel',k:'a1',in:'a1',lab:['Snelle','K1'],nu:['A1','A2']},['a1',50]]),
+ kol(210,30,[['L',20],{s:'drukmaak',k:'s2',in:'L',lab:['Bel','S2']},['a2',40],{s:'tijdspoel',in:'a2',lab:['Koffie-\ndrinker','KT1'],nu:['A1','A2']},['a2',50]]),
+ kol(340,30,[['L',20],{s:'tijdcontact',k:'kt',in:'L',lab:['Parachute','KT1'],nu:['15','18']},['a3',40],{s:'lamp',k:'a3',in:'a3',lab:['Koffie op','H1']},['a3',50]]),
+ kol(470,30,[['L',20],{s:'sensor',k:'sens',in:'L',lab:['Portier','B1 Fe']},['a4',40],{s:'spoel',k:'a4',in:'a4',lab:['Poort','K2'],nu:['A1','A2']},['a4',50]]));
+// ---------- hoofdstuk 4: de Brandweerkazerne ----------
+const K4=plak(
+ kol(70,30,[['L',20],{s:'zekering',in:'L',lab:['Held','F1']},['f1',30],{s:'hoofdcontact',k:'wak',in:'f1',lab:['Grote brug','K1'],nu:['1','2']},['hk',30],{s:'thermisch',in:'hk',lab:['Thermo','F2']},['hk',40],{s:'motor',k:'m',in:'hk',lab:['Neef','M1']}]),
+ kol(240,30,[['L',10],{s:'automaat',in:'L',lab:['Automaat','F3']},['a',10],{s:'therm9596',k:'warm',in:'a',lab:['Bewaker','F2'],nu:['95','96']},['b',10],{s:'drukverbreek',in:'b',lab:['Stop','S1'],nu:['1','2']},['c',10]]),
+ {d:[[240,310,340,310,'c'],[240,310,240,320,'c'],[340,310,340,320,'c'],[240,400,240,410,'d1'],[340,400,340,410,'d2'],[240,410,340,410,'e']],
+  it:[{s:'drukmaak',in:'c',x:240,y:320,lab:['Start','S2'],nu:['3','4'],links:1},{s:'maak',k:'wak',in:'c',x:340,y:320,lab:['K1','K1'],nu:['13','14']}]},
+ kol(240,410,[['e',10],{s:'spoel',k:'wak',in:'e',lab:['Brugwachter','K1'],nu:['A1','A2']},['e',80]]),
+ kol(460,30,[['L',100],{s:'therm9798',k:'warm',in:'L',lab:['Bewaker','F2'],nu:['97','98'],links:1},['h3',130],{s:'lamp',k:'h3',in:'h3',lab:['Sirene','H3']},['h3',160]]));
+// ---------- hoofdstuk 5: de Energiecentrale ----------
+const K5=plak(
+ kol(90,30,[['L',20],{s:'trafo',in:'L',lab:['Krimp-\nmachine','T1']},['ac',30],{s:'gelijkrichter',in:'ac',lab:['Rechtzetter','gelijkrichter']},['dc',20]]),
+ {d:[[90,260,320,260,'dc'],[40,540,320,540]],it:[]},
+ kol(200,260,[['dc',80],{s:'condensator',in:'dc',lab:['Spaarpot','C1']},['dc',120]]),
+ kol(320,260,[['dc',20],{s:'diode',in:'dc',lab:['Eenrichting','diode']},{s:'weerstand',in:'h',lab:['Drempel','R1']},{s:'lamp',k:'h',in:'h',lab:['Lampje','H1']},['h',20]]),
+ kol(450,30,[['L',20],{s:'fc',in:'L',lab:['Gaspedaal','frequentie-\nregelaar']},['fq',40],{s:'motor',k:'m',in:'fq',lab:['Neef','M1']}]));
+// ---------- hoofdstuk 6: de Haven ----------
+const K6=plak(
+ kol(110,30,[['L',20],{s:'klem',in:'L',lab:['Paaltje','X1:1']},['a',60],{s:'lamp',k:'h1',in:'a',lab:['H1','H1']},['a',20],{s:'klem',in:'a',lab:['Paaltje','X1:2']},['a',30]]),
+ {d:[[110,160,240,160,'b'],[240,160,240,190,'b'],[240,270,240,400,'b'],[50,176,300,176]],it:[{s:'lamp',k:'h2',in:'b',x:240,y:190,lab:['H2','H2']}]},
+ kol(410,30,[['L',20],{s:'aders',in:'L',lab:['Dikke kabel','']},['m3',40],{s:'motor',k:'m3',in:'m3',lab:['Motor','M1'],links:1}]),
+ {d:[[432,210,490,210,'pe',1]],it:[{s:'pe',in:'pe',x:490,y:210},{s:'aarde',in:'pe',x:490,y:290,lab:['Aarde','']}]});
+
+const R4={f1:1,wak:1,hk:1,m:1,a:1,b:1,c:1,d2:1,e:1},W4={f1:1,a:1,warm:1,h3:1};
+const C2={a:1,b:1,c:1,d2:1,e:1,f:1,wak:1};
+const VERHALEN=[
+ {id:'contacten',t:'De Contactenbuurt',w:460,h:490,...K1,riv:[[96,'Bovenrivier'],[218,'Benedenrivier',104,262]],rivx:104,
+  tekst:[[295,22,'L1'],[295,484,'N'],[70,22,'L1 L2 L3']],rails:1,aders:[[70,60]],
+  extraD:[[170,30,420,30,'L'],[170,460,420,460]],
+  scenes:[
+  {kop:'Jij bent een stroompje',k:{pos:[245,30]},tekst:['Je woont op L1, de bovenste weg van Stroomstad. Je hebt één droom. Je wilt lamp H1 laten branden.','Daarvoor moet je door de Contactenbuurt. Daar lopen rivieren, en over die rivieren liggen alleen ophaalbruggen. Ze worden bediend door brugwachter Spoel. Die ligt nu te snurken.'],start:'Op pad'},
+  {kop:'Twee bruggen',k:{pos:[245,30]},na:{h2:1,pos:[190,250]},tekst:['Je staat aan de bovenrivier. De brugwachter slaapt nog, dus de bruggen staan zoals ze altijd staan.'],vraag:'Over welke brug kun je nu lopen?',plaatjes:1,opties:[
+   {sym:'verbreek',l:'Brug A',goed:1,r:'Droge voeten! Dit is een verbreekcontact. Die ligt altijd plat, tot de brugwachter hem verbreekt. Achter de brug gaat meteen een lampje aan. Dat is H2, het slaaplampje van de brugwachter. Leuk, maar jij wilt naar H1.'},
+   {sym:'maak',l:'Brug B',r:'Plons! Deze brug staat omhoog. Je loopt zo de rivier in en bent nu officieel een vis. Dit is een maakcontact, en die staat open zolang de brugwachter slaapt.',ez:'maak'}]},
+  {kop:'Het bordje',k:{h2:1,pos:[190,250]},tekst:['Bij brug A hangt een bordje met nummers. Iemand heeft er met stift onder geschreven dat je dit moet onthouden.'],vraag:'Welke nummers horen bij brug A?',opties:[
+   {l:'21-22',goed:1,r:'Klopt! Eindigt het op 1 en 2, dan is het een verbreekcontact. Het eerste cijfer is alleen het volgnummer. Dit is het tweede contact van de brugwachter.',ez:'verbreek'},
+   {l:'13-14',r:'Bijna. Maar 13-14 hoort bij brug B, die omhoog stond. Daar zwom je als vis onderdoor.',ez:'verbreek'},
+   {l:'A1-A2',r:'A1-A2 is geen brug. Dat zijn de deurtjes van het huisje van de brugwachter. Daar kom je zo.',ez:'spoel'}]},
+  {kop:'Het huisje van de brugwachter',k:{h2:1,pos:[190,250]},na:{h2:1,sp:1,pos:[190,250]},tekst:['Ergens in de stad houdt iemand startknop S1 ingedrukt. Een ander stroompje rent naar het huisje van brugwachter Spoel om hem wakker te maken.'],vraag:'Via welke deurtjes moet het stroompje naar binnen en weer naar buiten?',opties:[
+   {l:'A1 en A2',goed:1,r:'Ja! Stroom op A1 en A2, en de brugwachter springt uit bed. Hij grijpt alle hendels tegelijk.',ez:'spoel'},
+   {l:'13 en 14',r:'Dat is een brug, geen huisje. De brug kijkt je heel verward aan.',ez:'spoel'},
+   {l:'Gewoon op het raam tikken',r:'Hij draait zich om en slaapt verder. Een spoel wordt alleen wakker van stroom.',ez:'spoel'}]},
+  {kop:'Alles draait om',k:{h2:1,sp:1,pos:[190,250]},na:{wak:1,sp:1,b:1,pos:[300,180]},tekst:['De brugwachter is wakker en trekt aan alle hendels. Je staat nog bij H2 en kijkt naar de bruggen.'],vraag:'Wat doen brug A en brug B nu?',opties:[
+   {l:'Brug A gaat omhoog en brug B gaat omlaag',goed:1,r:'Precies. Alles draait om. Brug A gaat open, dus het slaaplampje H2 gaat uit. Brug B gaat dicht, en dat is jouw nieuwe weg. Je flitst terug naar L1 en neemt brug B.'},
+   {l:'Ze blijven allebei staan',r:'Dan zou de brugwachter wel heel lui zijn. Als de spoel stroom krijgt, draaien al zijn contacten om.',ez:'spoel'},
+   {l:'Alleen brug B gaat omlaag',r:'Half goed. Brug B gaat omlaag, maar brug A gaat tegelijk omhoog. De brugwachter doet alles of niks.'}]},
+  {kop:'De brug met twee kanten',k:{wak:1,sp:1,b:1,pos:[300,180]},na:{wak:1,sp:1,b:1,om:1,c:1,pos:[300,315]},tekst:['Achter brug B ligt een rare brug over de benedenrivier. Bovenaan staat paaltje 31. Links gaat het naar 34, rechts naar 32. Het is een wisselcontact.'],vraag:'De brugwachter is nog steeds wakker. Welke kant ligt open?',opties:[
+   {l:'De kant naar 34',goed:1,r:'Goed! 34 eindigt op 4, dus dat is de maakkant. Die gaat dicht als de brugwachter wakker is. H1 is vlakbij!',ez:'wissel'},
+   {l:'De kant naar 32',r:'Bonk. Je loopt tegen een opgehaalde brug aan. 32 eindigt op 2, dus dat is de verbreekkant. Die gaat omhoog zodra de brugwachter wakker is.',ez:'wissel'}]},
+  {kop:'Je grote neef',k:{wak:1,sp:1,b:1,om:1,c:1,pos:[300,315]},na:{wak:1,sp:1,b:1,om:1,c:1,m:1,pos:[300,315]},tekst:['Vlak voor de lamp hoor je getoeter. Links op de motorweg staat je grote neef, de motorstroom. Hij is zwaar, sterk en een beetje lomp. Over jouw smalle bruggetjes zakt hij er zo doorheen.'],vraag:'Welke brug is voor hem gemaakt?',plaatjes:1,opties:[
+   {sym:'maak',l:'Brug 1',r:'Krak. Dit bruggetje is voor kleine stroompjes zoals jij. Je neef ligt nu in de rivier.',ez:'hoofdcontact'},
+   {sym:'hoofdcontact',l:'Brug 2',goed:1,r:'Ja! Dit is het hoofdcontact. Het boogje laat zien dat hij zwaar werk doet. Hij zit in de hoofdstroom, bij de motor, met de nummers 1-2, 3-4 en 5-6. Hij hoort bij dezelfde brugwachter, dus hij ligt al plat.',ez:'hoofdcontact'},
+   {sym:'verbreek',l:'Brug 3',r:'Die is veel te smal. Je neef zakt er dwars doorheen.',ez:'hoofdcontact'}]}],
+  eind:{k:{wak:1,sp:1,b:1,om:1,c:1,h1:1,m:1},kop:'H1 brandt!',tekst:'Je bent er. H1 brandt, het slaaplampje H2 is uit en je neef laat de motor brommen.',onthul:'De rivieren zijn weg en de bruggen heten nu contacten. Het zijn allemaal contacten van K1, de brugwachter. Zolang iemand S1 ingedrukt houdt, blijft K1 wakker. Hoe je hem wakker houdt als je loslaat, leer je op het Knoppenplein.'}},
+
+ {id:'knoppen',t:'Het Knoppenplein',w:470,h:640,...K2,tekst:[[250,22,'L1'],[250,636,'N']],extraD:[[90,30,400,30,'L'],[90,620,400,620]],
+  scenes:[
+  {kop:'Welkom op het Knoppenplein',k:{pos:[250,30]},tekst:['Brugwachter K1 woont nu aan het Knoppenplein. Hij wordt alleen wakker als jij langs alle poortjes komt. En elk poortje heeft zijn eigen grillen.'],start:'Op pad'},
+  {kop:'De slagboom met het hangslot',k:{pos:[130,30]},na:{a:1,pos:[130,125]},tekst:['Bij de ingang staat een slagboom met een hangslot erop. Dat is werkschakelaar WS1. Er wordt vandaag aan de machine gewerkt.'],vraag:'Wat doet de monteur met WS1 voordat hij aan de machine gaat sleutelen?',opties:[
+   {l:'Hij zet hem uit en hangt er een slot op',goed:1,r:'Precies. Dan kan niemand de machine per ongeluk aanzetten. Nu is het onderhoud klaar. De monteur haalt het slot eraf en zet WS1 weer aan. Je mag erdoor.',ez:'werkschakelaar'},
+   {l:'Hij laat hem aan, dat gaat vast goed',r:'Au. Zo belanden monteurs aan de verkeerde kant van een ziekenhuisbed.',ez:'werkschakelaar'},
+   {l:'Hij drukt op de stopknop, dat is genoeg',r:'Een stopknop kan een collega zo weer omzeilen met de startknop. Een slot op de werkschakelaar niet.',ez:'werkschakelaar'}]},
+  {kop:'De rode paddenstoel',k:{a:1,pos:[130,125]},na:{a:1,b:1,pos:[130,215]},tekst:['Midden op het plein staat een grote rode paddenstoel op een geel bord.'],vraag:'Welk symbool hoort bij deze knop?',plaatjes:1,opties:[
+   {sym:'noodstop',l:'Knop 1',goed:1,r:'Ja, de noodstop. Een verbreekcontact met een paddenstoeltje ervoor. Drukken betekent alles stopt, en hij blijft vastzitten tot je hem terugdraait.',ez:'noodstop'},
+   {sym:'drukverbreek',l:'Knop 2',r:'Dat is een gewone stopknop. Die veert terug zodra je loslaat. Een noodstop blijft vastzitten.',ez:'noodstop'},
+   {sym:'drukmaak',l:'Knop 3',r:'Dat is een startknop. Je wilt in nood echt niet per ongeluk iets aanzetten.',ez:'noodstop'}]},
+  {kop:'Twee knoppen',k:{a:1,b:1,pos:[130,215]},na:{a:1,b:1,c:1,pos:[130,305]},tekst:['Verderop staan een rode stopknop S1 en een groene startknop S2. Niemand drukt erop.'],vraag:'Door welke knop kun je nu gewoon doorlopen?',plaatjes:1,opties:[
+   {sym:'drukverbreek',l:'Stopknop S1',goed:1,r:'Goed! De stopknop is een drukknop met verbreekcontact. Hij is dicht, tot iemand erop drukt.',ez:'drukverbreek'},
+   {sym:'drukmaak',l:'Startknop S2',r:'De startknop is een maakcontact. Die is open zolang niemand drukt. Je staat nu te wachten als een stroompje voor een dichte snackbar.',ez:'drukmaak'}]},
+  {kop:'Loslaten',k:{...C2,s2:1,d1:1,pos:[130,500]},na:{...C2,pos:[230,405]},tekst:['Iemand drukt op startknop S2. De stroom loopt naar brugwachter K1 en hij springt op. Daarna laat die persoon S2 weer los.'],vraag:'Hoe blijft K1 wakker als S2 weer open springt?',opties:[
+   {l:'Via zijn eigen maakcontact K1 13-14 naast S2',goed:1,r:'Ja! Zodra K1 wakker is, legt hij zelf een brug naast de startknop. Zo houdt hij zichzelf wakker. Dat heet zelfhouding.',ez:'maak'},
+   {l:'Hij valt weer in slaap',r:'Dat zou zo zijn als er niks naast S2 zat. Kijk eens op de kaart wat daar ligt.',ez:'maak'},
+   {l:'Via de stopknop S1',r:'S1 zit er wel tussen, maar S1 laat alleen door. Hij legt geen nieuwe weg aan.'}]},
+  {kop:'De deur van de machine',k:{...C2,pos:[130,415]},tekst:['Vlak voor de brugwachter zit een schakelaar die je niet met je hand bedient. Hij zit tegen de deur van de machine aan. Is de deur dicht, dan is hij dicht. Gaat de deur open, dan stopt alles.'],vraag:'Wat voor schakelaar is dit?',opties:[
+   {l:'Een eindschakelaar',goed:1,r:'Goed. Een eindschakelaar (positieschakelaar) wordt bediend door een bewegend deel van de machine, zoals een deur of een slede.',ez:'eind'},
+   {l:'Een noodstop',r:'Dan moet de deur wel heel hard tegen een paddenstoel slaan.',ez:'eind'},
+   {l:'Een sensor',r:'Een sensor schakelt zonder aanraking. Deze schakelaar wordt echt ingedrukt door de deur.',ez:'eind'}]},
+  {kop:'De lantaarns',k:{...C2,pos:[370,30]},na:{...C2,draai:1,g:1,pos:[370,415]},tekst:['Aan de zijkant van het plein zit draaiknop S3 voor de lantaarn H1. Je draait hem om en loopt weg.'],vraag:'Wat doet de draaischakelaar als jij hem loslaat?',opties:[
+   {l:'Hij blijft in zijn stand staan',goed:1,r:'Precies. De lantaarn blijft aan. Een drukknop veert terug, een draaischakelaar niet.',ez:'draai'},
+   {l:'Hij springt terug',r:'Dan was het een drukknop. Nu sta je in het donker.',ez:'draai'}]}],
+  eind:{k:{...C2,draai:1,g:1},kop:'Het plein is wakker!',tekst:'K1 houdt zichzelf wakker en de lantaarn brandt.',onthul:'Dit is de start-stopschakeling met zelfhouding. Die kom je op het examen overal tegen. Wil je stoppen? Druk op S1, dan valt K1 af en gaat ook zijn eigen brug 13-14 weer open.'}},
+
+ {id:'relais',t:'Het Relaiskantoor',w:560,h:320,...K3,tekst:[[280,22,'L1'],[280,316,'N']],extraD:[[60,30,500,30,'L'],[60,300,500,300]],
+  scenes:[
+  {kop:'Welkom in het Relaiskantoor',k:{pos:[280,30]},tekst:['In het Relaiskantoor werken allemaal brugwachters. Ze zijn allemaal anders. De een is snel, de ander treuzelt, en eentje kijkt alleen maar naar metaal.'],start:'Naar binnen'},
+  {kop:'Wie is de baas?',k:{pos:[90,30]},na:{s1:1,a1:1,pos:[90,150]},tekst:['Iemand belt aan bij S1. Brugwachter K1 springt meteen op. Ergens in de stad liggen ook bruggen met de namen K1 13-14 en K1 21-22.'],vraag:'Wie bedient die bruggen?',opties:[
+   {l:'Spoel K1',goed:1,r:'Ja. Alle contacten met de naam K1 horen bij dezelfde spoel. Krijgt de spoel stroom op A1-A2, dan schakelen ze allemaal tegelijk om.',ez:'spoel'},
+   {l:'Elk contact doet wat het zelf wil',r:'Dat zou een gezellige chaos zijn. Maar nee, de spoel is de baas.',ez:'spoel'},
+   {l:'De drukknop S1',r:'S1 belt alleen aan. De spoel doet het werk.',ez:'spoel'}]},
+  {kop:'De koffiedrinker',k:{s1:1,a1:1,pos:[210,30]},na:{s1:1,a1:1,s2:1,a2:1,pos:[210,150]},tekst:['Een van de brugwachters staat nooit meteen op. Hij drinkt eerst zijn koffie. Iemand belt bij hem aan via S2.'],vraag:'Welke spoel hoort bij de koffiedrinker?',plaatjes:1,opties:[
+   {sym:'tijdspoel',l:'Spoel 1',goed:1,r:'Goed! Het vakje met een kruis is een opkomvertraagde tijdspoel. Zijn contacten schakelen pas om als de ingestelde tijd voorbij is.',ez:'tijdspoel'},
+   {sym:'afvalspoel',l:'Spoel 2',r:'Dat is zijn collega met het zwarte vakje, de nablijver. Die kom je zo tegen.',ez:'tijdspoel'},
+   {sym:'spoel',l:'Spoel 3',r:'Dat is de snelle K1. Die staat meteen naast zijn bed.',ez:'tijdspoel'}]},
+  {kop:'Wachten op de koffie',k:{s1:1,a1:1,s2:1,a2:1,pos:[340,30]},na:{s1:1,a1:1,s2:1,a2:1,kt:1,a3:1,pos:[340,150]},tekst:['De koffiedrinker KT1 krijgt stroom. Zijn contact KT1 15-18 hangt aan een parachute en zet lamp H1 aan.'],vraag:'Wanneer gaat H1 branden?',opties:[
+   {l:'Als de ingestelde tijd voorbij is',goed:1,r:'Precies. Na het laatste slokje schakelt KT1 15-18 om, en dan gaat H1 aan.',ez:'tijdspoel'},
+   {l:'Meteen',r:'Dan heb je de koffiedrinker niet goed leren kennen. Hij is nog aan het roeren.',ez:'tijdspoel'},
+   {l:'Nooit',r:'Hij treuzelt, maar hij komt er wel. Eerlijk is eerlijk.',ez:'tijdspoel'}]},
+  {kop:'De nablijver',k:{s1:1,a1:1,s2:1,a2:1,kt:1,a3:1,pos:[340,150]},tekst:['In de kantine zit nog een treuzelaar. Hij heeft een zwart vakje. Gaat het licht uit, dan werkt hij nog even door. Net als de ventilator op de wc, die nog draait als jij allang weg bent.'],vraag:'Wat doet een afvalvertraagde spoel als je de stroom weghaalt?',opties:[
+   {l:'De contacten vallen pas na de ingestelde tijd terug',goed:1,r:'Goed! Aanzetten gaat meteen, uitzetten duurt even.',ez:'afvalspoel'},
+   {l:'De contacten vallen meteen terug',r:'Dan was hij geen nablijver, maar een collega die om vijf uur al buiten staat.',ez:'afvalspoel'},
+   {l:'Hij schakelt pas na de ingestelde tijd in',r:'Dat is de koffiedrinker. De nablijver is juist laat met stoppen.',ez:'afvalspoel'}]},
+  {kop:'De parachute',k:{s1:1,a1:1,s2:1,a2:1,kt:1,a3:1,pos:[340,50]},tekst:['Kijk nog eens naar het contact KT1 15-18. Er hangt een boogje aan, als een parachute.'],vraag:'Wat betekent dat boogje?',opties:[
+   {l:'Dat het een vertraagd contact van een tijdrelais is',goed:1,r:'Ja. De parachute laat het contact langzaam landen. De nummers zijn vaak 15-16-18, en 15-18 is de maakkant.',ez:'tijdcontact'},
+   {l:'Dat het een hoofdcontact is',r:'Bijna een strikvraag. Het boogje van het hoofdcontact zit ín de brug. De parachute hangt aan de bediening.',ez:'tijdcontact'},
+   {l:'Dat het contact kapot is',r:'Nee hoor, hij doet het prima. Alleen in zijn eigen tempo.',ez:'tijdcontact'}]},
+  {kop:'De portier',k:{s1:1,a1:1,s2:1,a2:1,kt:1,a3:1,pos:[470,30]},tekst:['Bij de poort staat portier B1. Hij heeft een ruitje en de letters Fe. Er komt een plastic krat voorbij.'],vraag:'Wat doet B1?',opties:[
+   {l:'Niks',goed:1,r:'Klopt! Fe betekent dat hij inductief is en alleen metaal voelt. Het ruitje betekent dat hij schakelt zonder aanraking. Plastic? Geen interesse.',ez:'sensor'},
+   {l:'Hij schakelt en K2 trekt aan',r:'Niet bij plastic. Fe staat voor ijzer, en deze portier laat alleen metaal binnen.',ez:'sensor'},
+   {l:'Hij gaat kapot',r:'Zo gevoelig is hij nou ook weer niet.',ez:'sensor'}]}],
+  eind:{k:{s1:1,a1:1,s2:1,a2:1,kt:1,a3:1},kop:'Het kantoor draait!',tekst:'De snelle K1 staat paraat, de koffiedrinker heeft H1 aangezet en de portier wacht op metaal.',onthul:'Drie soorten brugwachters op een rij. Een gewoon relais, een tijdrelais en een sensor. Dit is het denkwerk van elke besturing.'}},
+
+ {id:'beveiligen',t:'De Brandweerkazerne',w:560,h:600,...K4,tekst:[[350,22,'L1'],[350,596,'N'],[70,22,'L1 L2 L3']],extraD:[[200,30,490,30,'L'],[200,580,490,580]],
+  scenes:[
+  {kop:'Welkom bij de brandweer',k:{...R4,pos:[70,430]},tekst:['Je neef de motorstroom draait. Maar hij eet te veel. Hij trekt meer stroom dan goed voor hem is. Gelukkig heeft Stroomstad een brandweer.'],start:'Naar de kazerne'},
+  {kop:'De held die zich opoffert',k:{...R4,pos:[70,40]},na:{...R4,f1:0,hk:0,m:0,pos:[70,140]},tekst:['Ineens is er kortsluiting in de motorweg. Zekering F1 grijpt in.'],vraag:'Wat gebeurt er met de zekering?',opties:[
+   {l:'Hij smelt door en moet daarna vervangen worden',goed:1,r:'Ja. De held heeft zich opgeofferd. Je neef staat stil tot er een nieuwe zekering in zit.',ez:'zekering'},
+   {l:'Hij klapt eruit en je zet hem weer aan',r:'Dat is zijn collega, de automaat. Deze held is na één keer klaar.',ez:'zekering'},
+   {l:'Niks, hij wacht af',r:'Dan was het geen held maar een toeschouwer.',ez:'zekering'}]},
+  {kop:'De automaat',k:{...R4,f1:0,hk:0,m:0,pos:[240,40]},tekst:['In de stuurstroom zit een andere beveiliger, de installatieautomaat F3.'],vraag:'Wat is het verschil met een zekering?',opties:[
+   {l:'Je kunt hem na het uitschakelen weer aanzetten',goed:1,r:'Precies. Hij schakelt uit bij te veel stroom, en hij smelt niet door.',ez:'automaat'},
+   {l:'Er is geen verschil',r:'Vraag maar eens aan een zekering hoe het voelt om weggegooid te worden.',ez:'automaat'},
+   {l:'De automaat beveiligt niks',r:'Hij beveiligt wel degelijk. Hij doet het alleen herbruikbaar.',ez:'automaat'}]},
+  {kop:'Een warme neef',k:{...R4,pos:[70,310]},tekst:['Er zit een nieuwe F1 in en je neef draait weer. Maar hij trekt al een tijdje te veel stroom. Hij wordt steeds warmer.'],vraag:'Waar zit het thermisch relais F2 dat dit merkt?',opties:[
+   {l:'In de hoofdstroom, tussen K1 en de motor',goed:1,r:'Goed. Het meet hoeveel stroom de motor trekt, met een hand op zijn voorhoofd.',ez:'thermisch'},
+   {l:'In de stuurstroom',r:'Daar zitten alleen zijn hulpcontacten. Zelf zit hij bij je neef in de hoofdstroom.',ez:'thermisch'},
+   {l:'In de lamp',r:'Gezellig idee, maar nee.',ez:'thermisch'}]},
+  {kop:'Contact 95-96',k:{...R4,pos:[240,170]},na:{...W4,pos:[240,170]},tekst:['Het thermisch relais wordt te warm. In de stuurstroom zit zijn bewaker, contact 95-96.'],vraag:'Wat doet contact 95-96 nu?',opties:[
+   {l:'Het gaat open, K1 valt af en de motor stopt',goed:1,r:'Ja! Het thermisch relais knipt de hoofdstroom niet zelf door. Het opent 95-96, dan valt K1 af en gaan de hoofdcontacten open.',ez:'therm9596'},
+   {l:'Het gaat dicht',r:'Dat is 97-98. Die heeft een ander klusje.',ez:'therm9596'},
+   {l:'Niks, de motor draait door',r:'Dan brandt je neef uiteindelijk door. Daar is de brandweer nou juist voor.',ez:'therm9596'}]},
+  {kop:'Contact 97-98',k:{...W4,pos:[460,170]},tekst:['Kijk naar de rechterkant van de kaart. Daar zit nog een contact van het thermisch relais, 97-98, met lamp H3 erachter.'],vraag:'Wat doet 97-98 nu het thermisch relais is aangesproken?',opties:[
+   {l:'Het sluit en H3 gaat branden',goed:1,r:'Goed! 97-98 is een maakcontact. Het sluit als het thermisch relais aanspreekt, en dan gaat het storingslampje aan.',ez:'therm9798'},
+   {l:'Het zet de motor weer aan',r:'De motor staat in de hoofdstroom. 97-98 zit in de stuurstroom en zet alleen het alarm aan.',ez:'therm9798'},
+   {l:'Het gaat open',r:'Dat deed 95-96 al. 97-98 doet precies het omgekeerde.',ez:'therm9798'}]},
+  {kop:'De alles-in-één',k:{...W4,pos:[70,430]},tekst:['In een ander deel van de stad hebben ze een motorbeveiligingsschakelaar. Die doet twee klussen in één kastje.'],vraag:'Waartegen beschermt de motorbeveiligingsschakelaar?',opties:[
+   {l:'Tegen te veel stroom en tegen kortsluiting',goed:1,r:'Ja. Thermisch tegen te veel stroom en magnetisch (I>) tegen kortsluiting. Je zet hem met de hand aan.',ez:'mbs'},
+   {l:'Alleen tegen kortsluiting',r:'Dan doet hij maar half zijn werk.',ez:'mbs'},
+   {l:'Alleen tegen diefstal',r:'Haha, nee. Daar heb je een hangslot voor.',ez:'mbs'}]}],
+  eind:{k:{...W4},kop:'Brandweer klaar!',tekst:'Je neef is veilig gestopt en H3 laat zien wat er aan de hand was. Pas als F2 is afgekoeld en gereset, kun je opnieuw starten.',onthul:'Zo wordt een motor beschermd. Zekeringen tegen kortsluiting, een thermisch relais tegen te veel stroom, en 95-96 en 97-98 in de stuurstroom.'}},
+
+ {id:'motor',t:'De Energiecentrale',w:570,h:560,...K5,tekst:[[90,22,'400 V'],[102,150,'24 V ~','','start'],[330,252,'+24 V','','start'],[330,556,'0 V','','start'],[450,22,'L1 L2 L3']],extraD:[],
+  scenes:[
+  {kop:'Welkom in de Energiecentrale',k:{pos:[90,30]},tekst:['Hier wordt stroom omgebouwd, gladgestreken en de goede kant op gestuurd. Jij komt binnen met 400 volt.'],start:'Naar binnen'},
+  {kop:'Te groot voor de poort',k:{pos:[90,30]},na:{ac:1,pos:[90,145]},tekst:['De poort naar de stuurstroom is maar 24 volt hoog. Jij bent 400 volt. Je past er niet door.'],vraag:'Wie maakt je kleiner?',opties:[
+   {l:'De transformator',goed:1,r:'Goed. Een transformator zet een wisselspanning om naar een andere spanning, hier van 400 naar 24 volt.',ez:'trafo'},
+   {l:'De weerstand',r:'Die remt alleen de stroom af. Je bent nog steeds te groot, alleen nu ook nog moe.',ez:'trafo'},
+   {l:'De condensator',r:'Die bewaart lading, maar maakt je niet kleiner.',ez:'trafo'}]},
+  {kop:'Heen en weer',k:{ac:1,pos:[90,145]},na:{ac:1,dc:1,pos:[150,260]},tekst:['Je wiebelt de hele tijd heen en weer, want je bent wisselspanning. De 24 V-wijk wil dat je rechtdoor loopt.'],vraag:'Wie zet je recht?',opties:[
+   {l:'De gelijkrichter',goed:1,r:'Ja. Die maakt van wisselspanning gelijkspanning.',ez:'gelijkrichter'},
+   {l:'De condensator',r:'Die komt zo. Eerst moet je rechtdoor, dan pas glad.',ez:'gelijkrichter'},
+   {l:'De diode in je eentje',r:'Eén diode laat maar de helft door. De gelijkrichter is een slim groepje diodes.',ez:'gelijkrichter'}]},
+  {kop:'Hobbelig',k:{ac:1,dc:1,pos:[200,300]},tekst:['Na de gelijkrichter loop je wel rechtdoor, maar nog steeds een beetje hobbelig.'],vraag:'Wie strijkt de hobbels glad?',opties:[
+   {l:'De condensator',goed:1,r:'Precies. Hij slaat even lading op en vult de dipjes aan. Daarom staat hij tussen +24 V en 0 V.',ez:'condensator'},
+   {l:'De transformator',r:'Die heeft zijn werk al gedaan, aan het begin.',ez:'condensator'},
+   {l:'De lamp',r:'De lamp is juist degene die gladde stroom wil.',ez:'condensator'}]},
+  {kop:'Eenrichtingsverkeer',k:{ac:1,dc:1,pos:[320,270]},na:{ac:1,dc:1,h:1,pos:[320,530]},tekst:['Je komt van de +24 V bovenaan en je wilt naar beneden, naar het lampje. Onderweg staat een diode.'],vraag:'Bij welke diode mag je erdoor?',plaatjes:1,opties:[
+   {sym:'diode',l:'Pijl omlaag',goed:1,r:'Goed! Een diode laat stroom maar één kant op door, in de richting van de pijlpunt.',ez:'diode'},
+   {sym:'diode',rot:1,l:'Pijl omhoog',r:'Je loopt frontaal tegen het streepje aan. Verboden in te rijden!',ez:'diode'}]},
+  {kop:'De drempel',k:{ac:1,dc:1,h:1,pos:[320,400]},tekst:['Na de diode moet je over een drempel die je afremt, zodat het lampje niet te veel krijgt.'],vraag:'Welk symbool is die drempel, de weerstand?',plaatjes:1,opties:[
+   {sym:'weerstand',l:'Vakje 1',goed:1,r:'Ja, het lege rechthoekje is een weerstand. Hij beperkt de stroom.',ez:'weerstand'},
+   {sym:'zekering',l:'Vakje 2',r:'Met een streep erdoor is het een zekering. Die smelt door bij te veel stroom.',ez:'weerstand'},
+   {sym:'condensator',l:'Vakje 3',r:'Dat is de spaarpot, de condensator.',ez:'weerstand'}]},
+  {kop:'Het gaspedaal',k:{ac:1,dc:1,h:1,pos:[450,30]},na:{ac:1,dc:1,h:1,fq:1,m:1,pos:[450,150]},tekst:['Je neef de motorstroom wil de motor sneller en langzamer laten draaien.'],vraag:'Wie regelt het toerental?',opties:[
+   {l:'De frequentieregelaar',goed:1,r:'Goed. Die verandert de frequentie, en daarmee de snelheid van de draaistroommotor.',ez:'fc'},
+   {l:'De transformator',r:'Die maakt de spanning anders. Het toerental regel je met de frequentie.',ez:'fc'},
+   {l:'Harder op de startknop drukken',r:'Haha. Was het maar zo makkelijk.',ez:'fc'}]}],
+  eind:{k:{ac:1,dc:1,h:1,fq:1,m:1},kop:'De centrale draait!',tekst:'Het lampje brandt op 24 V gelijkspanning en de motor draait op de snelheid die jij wilt.',onthul:'Zo maak je 24 V gelijkspanning voor een besturing. Transformator, gelijkrichter en condensator. En zo regel je een motor met een frequentieregelaar.'}},
+
+ {id:'draden',t:'De Haven',w:610,h:420,...K6,tekst:[[175,22,'L1'],[175,416,'N'],[410,22,'L1 L2 L3'],[300,170,'Viaduct','k','end']],extraD:[[60,30,290,30,'L'],[60,400,290,400]],
+  scenes:[
+  {kop:'Welkom in de Haven',k:{pos:[175,30]},tekst:['In de haven komen alle draden samen. Hier leer je kaartlezen als een echte havenmeester.'],start:'Naar de kade'},
+  {kop:'Hé, kijk!',k:{pos:[110,30]},na:{a:1,h1:1,pos:[110,160]},tekst:['Op de kade staat een lampje. Het laat zien wat er gebeurt, bijvoorbeeld motor aan of storing.'],vraag:'Welke letter heeft een signaallamp in een schema?',opties:[
+   {l:'H',goed:1,r:'Ja! H van signaallamp. En nu brandt hij ook nog.',ez:'lamp'},
+   {l:'L',r:'L is een fase, zoals L1. Daar komt de stroom vandaan.',ez:'lamp'},
+   {l:'S',r:'S is een schakelaar of drukknop.',ez:'lamp'}]},
+  {kop:'De kruising zonder stip',k:{a:1,h1:1,pos:[50,176]},na:{a:1,h1:1,b:1,h2:1,pos:[240,160]},tekst:['Er loopt een weg dwars over de kade. Op de kruisingen staat geen stip.'],vraag:'Kun je hier afslaan?',opties:[
+   {l:'Nee, zonder stip zijn ze niet verbonden',goed:1,r:'Goed. Zonder stip gaat de ene weg over de andere heen, zoals een viaduct. Iets hoger zie je wel een stip. Daar zitten de draden vast, en daarom brandt H2 nu ook.',ez:'punt'},
+   {l:'Ja, dat mag altijd',r:'Je slaat af en valt van het viaduct. Plons, weer een vis.',ez:'punt'}]},
+  {kop:'Drie streepjes',k:{a:1,h1:1,b:1,h2:1,pos:[410,30]},na:{a:1,h1:1,b:1,h2:1,m3:1,pos:[410,150]},tekst:['Over de kabel naar de motor staan drie schuine streepjes.'],vraag:'Wat betekenen die?',opties:[
+   {l:'Er zitten drie aders in de kabel',goed:1,r:'Goed. Je telt de streepjes. Drie aders, drie fasen, en de motor draait.',ez:'aders'},
+   {l:'De kabel is drie keer zo dik',r:'Lekker gedacht, maar nee. Tel gewoon de draden.',ez:'aders'},
+   {l:'Er mogen maar drie mensen over',r:'Het is een kabel, geen loopplank.',ez:'aders'}]},
+  {kop:'Het meetpaaltje',k:{a:1,h1:1,b:1,h2:1,m3:1,pos:[110,90]},tekst:['Op de kade staan paaltjes met X1 erop.'],vraag:'Wat zijn dat?',opties:[
+   {l:'Aansluitklemmen, en handige meetpunten',goed:1,r:'Precies. Daar worden draden aangesloten, en bij storing zoeken meet je daar.',ez:'klem'},
+   {l:'Kapotte onderdelen',r:'De X staat niet voor fout. Hij staat voor klem.',ez:'klem'},
+   {l:'Kruisingen van draden',r:'Een kruising teken je gewoon met twee lijnen. X is een klem.',ez:'klem'}]},
+  {kop:'De geel-groene weg',k:{a:1,h1:1,b:1,h2:1,m3:1,pos:[490,250]},tekst:['Vanaf de motor loopt een lijn van streepjes en stipjes. In het echt is die draad geel-groen.'],vraag:'Welke leiding is dit?',opties:[
+   {l:'De beschermingsleiding PE',goed:1,r:'Goed. PE is de geel-groene beschermingsleiding.',ez:'pe'},
+   {l:'De nul',r:'De nul (N) is blauw en doet gewoon mee in de stroomkring. PE is er alleen voor als het misgaat.',ez:'pe'},
+   {l:'Een fase',r:'Een fase is nooit geel-groen. Geel-groen is altijd PE.',ez:'pe'}]},
+  {kop:'Als het misgaat',k:{a:1,h1:1,b:1,h2:1,m3:1,pos:[432,210]},na:{a:1,h1:1,b:1,h2:1,m3:1,pe:1,pos:[490,330]},tekst:['Er gaat iets kapot in de motor. De metalen behuizing komt onder spanning te staan.'],vraag:'Waar gaat de stroom dan heen?',opties:[
+   {l:'Via de PE naar de aarde',goed:1,r:'Ja. De stroom loopt via de PE weg, de beveiliging schakelt uit en niemand krijgt een schok.',ez:'aarde'},
+   {l:'Via jou',r:'Precies wat we niet willen. Daarom hangt er een PE aan.',ez:'aarde'},
+   {l:'Nergens heen',r:'Dan blijft de behuizing onder spanning. Wie hem aanraakt, krijgt de schok.',ez:'aarde'}]}],
+  eind:{k:{a:1,h1:1,b:1,h2:1,m3:1},kop:'Havenmeester!',tekst:'Je kunt nu elke lijn op de kaart lezen.',onthul:'Lampjes, klemmen, stippen, aders en de PE. Daarmee kun je elk schema lezen. Op naar het schema-lab!'}},
+];
+VERHALEN.forEach(v=>{v.d=[...(v.extraD||[]),...v.d]});
+
+let VH;
+const STROOMPJE='⚡';
+go.ontdekken=()=>{const v=VERHALEN.find(v=>data.verhaal[v.id]===undefined);v?verhaalStart(v.id):go.verhaalLijst()};
+go.verhaalLijst=()=>{
+ app.innerHTML=kop('Stroomstad')+`<p style="margin-bottom:12px">Elk groepje symbolen woont in een eigen wijk. Speel het verhaal en ontdek waar alles voor dient.</p><div class="lijst">${VERHALEN.map((v,i)=>`<button class="rij" data-go="verhaalStart" data-arg="${v.id}"><div class="t"><b>${i+1}. ${v.t}</b><span>${GROEPEN.find(g=>g.id===v.id).t}</span><br><span class="label ${data.verhaal[v.id]!==undefined?'gekend':'nieuw'}">${data.verhaal[v.id]!==undefined?'Gespeeld':'Nog niet gespeeld'}</span></div><span class="pijl">›</span></button>`).join('')}</div>`;
+ bovenaan();
+};
+function verhaalStart(id){VH={v:VERHALEN.find(v=>v.id===id),i:0,fouten:0,klaar:false,uit:[]};verhaalTeken();bovenaan()}
+go.verhaalStart=verhaalStart;
+const kopV=()=>kop('Stroomstad','thuis',`<button class="mini" data-go="verhaalLijst">Ander hoofdstuk</button>`);
+const wie=t=>`<div class="wie"><div class="gezicht" aria-hidden="true">${STROOMPJE}</div><div class="verhaal">${(Array.isArray(t)?t:[t]).map(p=>`<p>${p}</p>`).join('')}</div></div>`;
+function verhaalTeken(reactie){
+ const v=VH.v,s=v.scenes[VH.i];
+ if(!s)return verhaalEinde();
+ const st=VH.klaar&&s.na?s.na:s.k;
+ const n=v.scenes.length-1;
+ const opties=s.opties?`<div class="vraag" style="margin:4px 0 10px">${s.vraag}</div><div class="${s.plaatjes?'vplaatjes':'opties'}">${s.opties.map((o,j)=>`<button class="${s.plaatjes?'symoptie':'optie'} ${VH.klaar&&o.goed?'goed':''} ${VH.uit.includes(j)?'fout':''}" data-go="verhaalKies" data-arg="${j}" ${VH.klaar||VH.uit.includes(j)?'disabled':''}>${o.sym?`<svg class="sym" viewBox="0 0 60 80" aria-hidden="true">${o.rot?'<g transform="rotate(180 30 40)">':'<g>'}${SYM[o.sym].s(false)}</g></svg><span>${o.l}</span>`:o.l}</button>`).join('')}</div>`:'';
+ app.innerHTML=kopV()+`<div class="teller"><span>${v.t}</span><span>${VH.i?`Stukje ${VH.i} van ${n}`:'Oranje is stroom'}</span></div>
+ <div class="kaartje">${kaartSVG(v,st)}</div>
+ <h2 class="vkop">${s.kop}</h2>${wie(s.tekst)}${opties}<div id="na">${reactie||''}</div>
+ ${s.start?`<button class="knop" data-go="verhaalVerder">${s.start}</button>`:''}`;
+}
+go.verhaalKies=a=>{
+ const j=+a,o=VH.v.scenes[VH.i].opties[j];if(VH.klaar||VH.uit.includes(j))return;
+ if(o.goed)VH.klaar=true;else{VH.fouten++;VH.uit.push(j)}
+ const ez=o.ez?`<span class="tip">🫏 ${ezelVan(o.ez)}</span>`:'';
+ verhaalTeken(`<p class="uitleg ${o.goed?'ok':'nee'}"><b>${o.goed?een(GOED):een(FOUT)}</b> ${o.r}${ez}</p><button class="knop ${o.goed?'':'zacht'}" data-go="${o.goed?'verhaalVerder':'verhaalNogeens'}">${o.goed?'Verder':'Probeer het nog eens'}</button>`);
+ naarOnder($('#na'));
+};
+go.verhaalNogeens=()=>{verhaalTeken();bovenaan()};
+go.verhaalVerder=()=>{VH.i++;VH.klaar=false;VH.uit=[];verhaalTeken();bovenaan()};
+function verhaalEinde(){
+ const v=VH.v,e=v.eind,f=VH.fouten;
+ data.verhaal[v.id]=f;bewaar();
+ const zin=f===0?'Geen enkele fout. Ben jij stiekem al elektricien?':f<=2?'Een paar keer de verkeerde kant op, maar je bent er. Netjes!':f<=5?'Je hebt flink wat omwegen gemaakt. Maar je bent er wel!':'Meer omwegen dan rechte stukken. Nog een rondje?';
+ app.innerHTML=kopV()+`<div class="kaartje">${kaartSVG(v,e.k)}</div><h2 class="vkop">${e.kop}</h2>${wie(e.tekst+' '+zin)}
+ <button class="knop" data-go="verhaalOnthul">Laat zien hoe het echt heet</button>`;
+ bovenaan();
+}
+go.verhaalOnthul=()=>{
+ const v=VH.v,e=v.eind,g=GROEPEN.find(g=>g.id===v.id);
+ app.innerHTML=kopV()+`<div class="kaartje schema">${kaartSVG(v,e.k,true)}</div><h2 class="vkop">Dit was gewoon een schema</h2>
+ <div class="ballon"><b>En jij snapt het.</b> ${e.onthul}</div>
+ <div class="vraag" style="margin:14px 0 8px">Deze symbolen ken je nu</div>
+ <div class="spiek">${g.ids.map(id=>`<div class="item">${svg(id)}<div><b>${SYM[id].n}</b><span>${ezelVan(id)}</span></div></div>`).join('')}</div>
+ <div class="onderaan"><button class="knop" data-go="leerStart" data-arg="${g.id}">Op naar de kaartjes</button><button class="knop zacht" data-go="verhaalStart" data-arg="${v.id}">Nog een keer spelen</button></div>`;
+ bovenaan();
+};
+
 // =================== START: DE ROUTE ===================
 function stappenStand(){
  const groepen=GROEPEN.filter(g=>data.groep[g.id]).length;
  const gekend=telGekend(data.sym,SYM_IDS),feitGekend=telGekend(data.feit,FEIT_IDS);const o=opfrisLijst(),lastig=o.sym.length+o.feit.length;
  const labs=SCHEMAS.filter(s=>data.lab[s.id]).length;
  const cases=ALLE_CASES.filter(c=>data.cases[c.id]!==undefined).length;
- return{groepen,gekend,lastig,labs,cases,feitGekend,klaar:[groepen===GROEPEN.length,gekend>=Math.ceil(SYM_IDS.length*0.7)&&feitGekend>=Math.ceil(FEIT_IDS.length*0.7),labs===SCHEMAS.length,cases===ALLE_CASES.length]};
+ const verhalen=VERHALEN.filter(v=>data.verhaal[v.id]!==undefined).length;
+ return{groepen,gekend,lastig,labs,cases,feitGekend,verhalen,klaar:[verhalen===VERHALEN.length,groepen===GROEPEN.length,gekend>=Math.ceil(SYM_IDS.length*0.7)&&feitGekend>=Math.ceil(FEIT_IDS.length*0.7),labs===SCHEMAS.length,cases===ALLE_CASES.length]};
 }
 go.thuis=()=>{
  const s=stappenStand();const volgende=s.klaar.indexOf(false);
  const st=[
-  {go:'leer',ic:'maak',w:'Stap 1 · Kennen',t:'Leer de symbolen',u:'Bekijk de symbolen per groepje en check jezelf met memory.',stand:`${s.groepen} van de ${GROEPEN.length} groepjes gedaan`},
-  {go:'quiz',ic:'spoel',w:'Stap 2 · Stampen',t:'Quiz',u:'Herhalen tot het erin zit. Wat je goed hebt, komt over een paar dagen terug.',stand:`${s.gekend} van de ${SYM_IDS.length} symbolen en ${s.feitGekend} van de ${FEIT_IDS.length} vragen zitten erin`,extra:s.lastig?`<button class="knop extra" data-go="quizOpfris">Vandaag ${s.lastig} opfrissen</button>`:''},
-  {go:'lab',ic:'lamp',w:'Stap 3 · Snappen',t:'Schema-lab',u:'Maak het schema af, zet er spanning op en kijk wat er gebeurt.',stand:`${s.labs} van de ${SCHEMAS.length} schema's onder spanning gezet`},
-  {go:'storing',ic:'sensor',w:'Stap 4 · Toepassen',t:'Storingsjacht',u:'Zoek storingen met SMIDO en ruim de rommel op van de prutsmonteur.',stand:`${s.cases} van de ${ALLE_CASES.length} storingen opgelost`},
+  {go:'ontdekken',ic:'wissel',w:'Stap 1 · Ontdekken',t:'Stroomstad',u:'Speel het verhaal van een stroompje en ontdek waar alle symbolen voor dienen.',stand:`${s.verhalen} van de ${VERHALEN.length} hoofdstukken gespeeld`},
+  {go:'leer',ic:'maak',w:'Stap 2 · Kennen',t:'Leer de symbolen',u:'Kaartjes met een ezelsbrug, daarna check je jezelf met memory.',stand:`${s.groepen} van de ${GROEPEN.length} groepjes gedaan`},
+  {go:'quiz',ic:'spoel',w:'Stap 3 · Stampen',t:'Quiz',u:'Herhalen tot het erin zit. Wat je goed hebt, komt over een paar dagen terug.',stand:`${s.gekend} van de ${SYM_IDS.length} symbolen en ${s.feitGekend} van de ${FEIT_IDS.length} vragen zitten erin`,extra:s.lastig?`<button class="knop extra" data-go="quizOpfris">Vandaag ${s.lastig} opfrissen</button>`:''},
+  {go:'lab',ic:'lamp',w:'Stap 4 · Snappen',t:'Schema-lab',u:'Volg de stroom in kleine schema\'s, maak grote schema\'s af en zet er spanning op.',stand:`${s.labs} van de ${SCHEMAS.length} schema's onder spanning gezet`},
+  {go:'storing',ic:'sensor',w:'Stap 5 · Toepassen',t:'Storingsjacht',u:'Zoek storingen met SMIDO en ruim de rommel op van de prutsmonteur.',stand:`${s.cases} van de ${ALLE_CASES.length} storingen opgelost`},
  ];
  const pct=klaarScore();
  app.innerHTML=`<div class="groet">${appLogo()}<div><h1>Stroomstoot</h1><p>Schema's lezen zonder kortsluiting in je hoofd.</p></div></div>
  ${SITE&&!isApp()?`<button class="browserlet" data-go="schermInfo"><span class="uitroep">!</span><span><b>Je gebruikt Stroomstoot in je browser</b>Zo kan je voortgang zomaar verdwijnen. Zet hem op je beginscherm, dan blijft alles bewaard. Tik hier voor uitleg.</span></button>`:''}
- <button class="meter" data-go="voortgang"><b>Je bent voor ${pct}% examenklaar</b><span>${s.lastig?`Vandaag ${s.lastig===1?'komt er 1 terug':'komen er '+s.lastig+' terug'} om op te frissen.`:'Tik hier voor je voortgang.'}</span><div class="balk"><i style="width:${pct}%"></i></div></button>
+ <button class="meter" data-go="voortgang"><b>Je beheerst ${pct}% van de stof</b><span>${s.lastig?`Vandaag ${s.lastig===1?'komt er 1 terug':'komen er '+s.lastig+' terug'} om op te frissen.`:'Tik hier voor je voortgang.'}</span><div class="balk"><i style="width:${pct}%"></i></div></button>
  <div class="route">${st.map((x,i)=>`<div class="stap"><button class="open" data-go="${x.go}" aria-label="${x.t}"></button><div class="ic">${svg(x.ic)}</div><div class="t"><div class="w">${x.w}${i===volgende?'<span class="badge">Volgende stap</span>':''}</div><b>${x.t}</b><p>${x.u}</p><div class="stand">${s.klaar[i]?'✓ ':''}${x.stand}</div>${x.extra||''}</div></div>`).join('')}</div>
- <p class="volgorde">Begin bij stap 1 en doe na elk groepje een quizrondje. Kun je de meeste symbolen dromen, ga dan door naar het lab en de storingen. Daarna elke dag een quizrondje en één schema of storing.</p>
+ <p class="volgorde">Per groepje doe je eerst het verhaal, dan de kaartjes en dan een quizrondje. Kun je de meeste symbolen dromen, ga dan door naar het lab en de storingen. Daarna elke dag een quizrondje en één schema of storing.</p>
  <div class="onderaan"><button class="knop zacht" data-go="over">Over Stroomstoot</button></div>`;
  bovenaan();
 };
 
 // =================== STAP 1: LEER DE SYMBOLEN ===================
 let LR;
-go.leer=()=>{
+go.leer=()=>{const g=GROEPEN.find(g=>!data.groep[g.id]);g?go.leerStart(g.id):go.leerLijst()};
+go.leerLijst=()=>{
  app.innerHTML=kop('Leer de symbolen')+`<div class="lijst">${GROEPEN.map(g=>{const gek=g.ids.filter(id=>isGekend(data.sym[id])).length;
   return `<button class="rij" data-go="leerStart" data-arg="${g.id}">${svg(g.ids[0])}<div class="t"><b>${g.t}</b><span>${g.sub}</span><br><span class="label ${data.groep[g.id]?'gekend':'nieuw'}">${data.groep[g.id]?'Gedaan, '+gek+' van '+g.ids.length+(gek===1?' zit erin':' zitten erin'):g.ids.length+' symbolen'}</span></div><span class="pijl">›</span></button>`}).join('')}</div>
  <p class="tip">Kijk eerst rustig alle kaarten. Daarna check je jezelf met memory.</p>
@@ -518,18 +929,26 @@ go.leer=()=>{
 go.leerStart=gid=>{LR={g:GROEPEN.find(g=>g.id===gid),i:0};leerKaart()};
 function leerKaart(){
  const g=LR.g,id=g.ids[LR.i],laatste=LR.i===g.ids.length-1;
- app.innerHTML=kop(g.t,'leer')+`<div class="stipjes">${g.ids.map((x,i)=>`<i class="${i===LR.i?'nu':''}"></i>`).join('')}</div>
+ const eigen=data.ezel[id];
+ app.innerHTML=kop(g.t,'thuis','<button class="mini" data-go="leerLijst">Ander groepje</button>')+`<div class="stipjes">${g.ids.map((x,i)=>`<i class="${i===LR.i?'nu':''}"></i>`).join('')}</div>
  <div class="flits">${svg(id)}<h2>${SYM[id].n}</h2><p>${SYM[id].u}</p></div>
+ <div class="ezelb"><div class="gezicht" aria-hidden="true">🫏</div><div class="ballon" id="ezel"><b>${eigen?'Jouw ezelsbrug':'Ezelsbrug'}</b>${ezelVan(id)}<br><button class="mini" data-go="ezelBewerk">${eigen?'Pas jouw ezelsbrug aan':'Ik verzin een betere'}</button></div></div>
  <div class="knoprij">${LR.i>0?'<button class="knop zacht" data-go="leerTerug">Vorige</button>':''}<button class="knop" data-go="${laatste?'leerCheck':'leerVerder'}">${laatste?'Check jezelf':'Volgende'}</button></div>`;
  bovenaan();
 }
+go.ezelBewerk=()=>{const id=LR.g.ids[LR.i];
+ $('#ezel').innerHTML=`<b>Jouw ezelsbrug</b><label for="ezeltekst">Hoe onthoud jij dit symbool? Hoe gekker, hoe beter.</label><textarea id="ezeltekst" maxlength="200">${(data.ezel[id]||'').replace(/</g,'&lt;')}</textarea><div class="rijtje"><button class="mini" data-go="ezelBewaar">Bewaar</button>${data.ezel[id]?'<button class="mini" data-go="ezelWeg">Terug naar de standaard</button>':''}<button class="mini" data-go="ezelTerug">Toch niet</button></div>`;
+ $('#ezeltekst').focus()};
+go.ezelBewaar=()=>{const id=LR.g.ids[LR.i],t=$('#ezeltekst').value.trim().replace(/</g,'');if(t)data.ezel[id]=t;else delete data.ezel[id];bewaar();leerKaart()};
+go.ezelWeg=()=>{delete data.ezel[LR.g.ids[LR.i]];bewaar();leerKaart()};
+go.ezelTerug=()=>leerKaart();
 go.leerVerder=()=>{LR.i++;leerKaart()};
 go.leerTerug=()=>{LR.i--;leerKaart()};
 go.leerCheck=()=>memStart(kies(LR.g.ids,Math.min(6,LR.g.ids.length)),LR.g);
 go.spiek=()=>{
  const volg={lastig:0,opfrissen:1,bezig:2,nieuw:3,gekend:4};
  const ids=SYM_IDS.slice().sort((a,b)=>volg[stand(data.sym[a])]-volg[stand(data.sym[b])]);
- app.innerHTML=kop('Alle symbolen','leer')+`<p class="tip" style="margin:0 0 12px">Een symbool zit erin als je het drie keer goed hebt, verspreid over een paar dagen. De lastige staan bovenaan.</p><div class="spiek">${ids.map(id=>{const st=stand(data.sym[id]);return `<div class="item">${svg(id)}<div><b>${SYM[id].n}</b><span>${SYM[id].u}</span><br><span class="label ${st}">${STANDTEKST[st]}</span></div></div>`}).join('')}</div>`;
+ app.innerHTML=kop('Alle symbolen','leerLijst')+`<p class="tip" style="margin:0 0 12px">Een symbool zit erin als je het drie keer goed hebt, verspreid over een paar dagen. De lastige staan bovenaan.</p><div class="spiek">${ids.map(id=>{const st=stand(data.sym[id]);return `<div class="item">${svg(id)}<div><b>${SYM[id].n}</b><span>${SYM[id].u}</span><br><span class="label ${st}">${STANDTEKST[st]}</span></div></div>`}).join('')}</div>`;
  bovenaan();
 };
 
@@ -543,7 +962,7 @@ function memStart(ids,groep){
 }
 const memTijd=()=>{const s=Math.floor((Date.now()-M.start)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function memTeken(){
- app.innerHTML=kop('Check '+M.groep.t.toLowerCase(),'leer')+`<div class="teller"><span>Zetten ${M.zetten}</span><span id="tijd">${memTijd()}</span></div>
+ app.innerHTML=kop('Check '+M.groep.t.toLowerCase(),'thuis')+`<div class="teller"><span>Zetten ${M.zetten}</span><span id="tijd">${memTijd()}</span></div>
  <div class="mem"${M.kaarten.length===8?' style="grid-template-columns:repeat(4,minmax(0,1fr))"':''}>${M.kaarten.map((k,i)=>{const zicht=M.open.includes(i)||M.klaar.has(k.id);const cls=M.klaar.has(k.id)?'kaart klaar':zicht?'kaart open':'kaart';
   return `<button class="${cls}" data-go="memKlik" data-arg="${i}" aria-label="${zicht?SYM[k.id].n:'Dichte kaart'}">${zicht?(k.soort==='sym'?svg(k.id):SYM[k.id].n):'?'}</button>`}).join('')}</div>
  <p class="tip">Draai twee kaarten om. Hoort het symbool bij de naam, dan blijven ze liggen.</p>`;
@@ -562,8 +981,8 @@ function memEinde(){
  clearInterval(M.klok);data.groep[M.groep.id]=1;bewaar();
  const n=M.ids.length,perfect=M.zetten===n;
  const volgende=GROEPEN[GROEPEN.indexOf(M.groep)+1];
- app.innerHTML=kop('Check '+M.groep.t.toLowerCase(),'leer')+`<div class="einde"><h2>${perfect?'Foutloos!':'Alles gevonden!'}</h2><p>${M.zetten} zetten in ${memTijd()}. ${perfect?'Geen enkele misser. Fotografisch geheugen of geluk?':'Tijd voor een quizrondje, dan zakt het lekker in.'}</p>
- <button class="knop" data-go="quiz">Doe een quizrondje</button><p></p>${volgende?`<button class="knop zacht" data-go="leerStart" data-arg="${volgende.id}">Volgend groepje, ${volgende.t.toLowerCase()}</button>`:'<button class="knop zacht" data-go="thuis">Terug naar de route</button>'}</div>`;
+ app.innerHTML=kop('Check '+M.groep.t.toLowerCase(),'thuis')+`<div class="einde"><h2>${perfect?'Foutloos!':'Alles gevonden!'}</h2><p>${M.zetten} zetten in ${memTijd()}. ${perfect?'Geen enkele misser. Fotografisch geheugen of geluk?':'Tijd voor een quizrondje, dan zakt het lekker in.'}</p>
+ <button class="knop" data-go="quiz">Doe een quizrondje</button><p></p>${volgende?(data.verhaal[volgende.id]===undefined?`<button class="knop zacht" data-go="verhaalStart" data-arg="${volgende.id}">Volgend verhaal, ${VERHALEN.find(v=>v.id===volgende.id).t.toLowerCase()}</button>`:`<button class="knop zacht" data-go="leerStart" data-arg="${volgende.id}">Volgend groepje, ${volgende.t.toLowerCase()}</button>`):'<button class="knop zacht" data-go="thuis">Terug naar de route</button>'}</div>`;
 }
 
 // =================== STAP 2: QUIZ ===================
@@ -608,8 +1027,8 @@ go.quizAntw=a=>{
  const kreet=`<b>${kreetVoor(ok,rec,wasLastig)}</b>`;
  let uitleg;
  if(v.type==='feit'){const tip=FEITTIP[v.v];uitleg=ok?`${kreet} ${v.goed}.`:`${kreet} Het goede antwoord is ${v.goed.charAt(0).toLowerCase()+v.goed.slice(1)}.${tip?`<span class="tip">${tip}</span>`:''}`}
- else if(v.type==='naamsym')uitleg=`${kreet} ${ok?'':'Het groene symbool is het goede. '}${SYM[v.id].u}`;
- else uitleg=`${kreet} ${ok?'':'Dit symbool heet '+SYM[v.id].n.toLowerCase()+'. '}${SYM[v.id].u}`;
+ else if(v.type==='naamsym')uitleg=`${kreet} ${ok?'':'Het groene symbool is het goede. '}${SYM[v.id].u}${ok?'':`<span class="tip">🫏 ${ezelVan(v.id)}</span>`}`;
+ else uitleg=`${kreet} ${ok?'':'Dit symbool heet '+SYM[v.id].n.toLowerCase()+'. '}${SYM[v.id].u}${ok?'':`<span class="tip">🫏 ${ezelVan(v.id)}</span>`}`;
  Q.nr++;
  $('#na').innerHTML=`<p class="uitleg ${ok?'ok':'nee'}">${uitleg}</p><button class="knop" data-go="quizVolgende">${Q.nr>=Q.max?'Bekijk je score':'Volgende vraag'}</button>`;
  naarOnder($('#na'));
@@ -651,16 +1070,18 @@ function schemaSVG(s,nu,sim){
 
 // =================== STAP 3: SCHEMA-LAB ===================
 let P,S;
-go.lab=()=>{
- app.innerHTML=kop('Schema-lab')+`<p style="margin-bottom:12px">Eerst maak je het schema af. Daarna zet je er spanning op en zie je de stroom lopen.</p><div class="lijst">${SCHEMAS.map(s=>`<button class="rij" data-go="labKies" data-arg="${s.id}"><div class="t"><b>${s.t}</b><span>${s.sub}</span><br><span class="label ${data.lab[s.id]?'gekend':data.puzzel[s.id]?'bezig':'nieuw'}">${data.lab[s.id]?'Onder spanning gezet':data.puzzel[s.id]?'Puzzel af, nu de stroom':'Nog niet gedaan'}</span></div><span class="pijl">›</span></button>`).join('')}</div>`;
+go.lab=()=>{const s=SCHEMAS.find(s=>!data.lab[s.id]);s?go.labKies(s.id):go.labLijst()};
+const labRij=s=>`<button class="rij" data-go="labKies" data-arg="${s.id}"><div class="t"><b>${s.t}</b><span>${s.sub}</span><br><span class="label ${data.lab[s.id]?'gekend':data.puzzel[s.id]?'bezig':'nieuw'}">${data.lab[s.id]?(s.mini?'Gedaan':'Onder spanning gezet'):data.puzzel[s.id]?'Puzzel af, nu de stroom':'Nog niet gedaan'}</span></div><span class="pijl">›</span></button>`;
+go.labLijst=()=>{
+ app.innerHTML=kop('Schema-lab')+`<h3 class="vkop" style="font-size:24px">Stroom volgen</h3><p style="margin-bottom:12px">Kleine schema's om te leren hoe de stroom loopt. Voorspel en kijk.</p><div class="lijst">${SCHEMAS.filter(s=>s.mini).map(labRij).join('')}</div><h3 class="vkop" style="font-size:24px;margin-top:20px">Echte schema's</h3><p style="margin-bottom:12px">Eerst maak je het schema af. Daarna zet je er spanning op en zie je de stroom lopen.</p><div class="lijst">${SCHEMAS.filter(s=>!s.mini).map(s=>`<button class="rij" data-go="labKies" data-arg="${s.id}"><div class="t"><b>${s.t}</b><span>${s.sub}</span><br><span class="label ${data.lab[s.id]?'gekend':data.puzzel[s.id]?'bezig':'nieuw'}">${data.lab[s.id]?'Onder spanning gezet':data.puzzel[s.id]?'Puzzel af, nu de stroom':'Nog niet gedaan'}</span></div><span class="pijl">›</span></button>`).join('')}</div>`;
  bovenaan();
 };
-go.labKies=id=>data.puzzel[id]?simStart(id):puzzelStart(id);
+go.labKies=id=>{const s=SCHEMAS.find(x=>x.id===id);(s.mini||data.puzzel[id])?simStart(id):puzzelStart(id)};
 function puzzelStart(id){const s=SCHEMAS.find(x=>x.id===id);P={s,nu:0,fout:0,klaar:false,slots:s.items.filter(i=>i.slot!==undefined).sort((a,b)=>a.slot-b.slot)};P.opt=meng(P.slots[0].opt);puzzelTeken()}
 go.puzzelOpnieuw=id=>puzzelStart(id);
 function puzzelTeken(){
  const s=P.s;
- app.innerHTML=kop(s.t,'lab')+`<div class="teller"><span>Stap 1 · Maak het schema af</span><span>${P.klaar?'Klaar':'Gat '+(P.nu+1)+' van '+P.slots.length}</span></div>
+ app.innerHTML=kop(s.t,'thuis','<button class="mini" data-go="labLijst">Ander schema</button>')+`<div class="teller"><span>Stap 1 · Maak het schema af</span><span>${P.klaar?'Klaar':'Gat '+(P.nu+1)+' van '+P.slots.length}</span></div>
  <div class="schema">${schemaSVG(s,P.klaar?99:P.nu)}</div>
  ${P.klaar?`<div class="einde" style="padding:8px 0"><h2>Schema compleet!</h2><p>${P.fout===0?'Zonder één fout. Netjes bedraad.':P.fout+(P.fout===1?' foutje':' foutjes')+' onderweg. Geeft niks, daar leer je van.'}</p><button class="knop" data-go="simStart" data-arg="${s.id}">Zet er spanning op</button></div>`
  :`<div class="vraag" style="margin-bottom:10px">Welk symbool hoort op het oranje vraagteken?</div>
@@ -682,13 +1103,13 @@ go.simStart=simStart;
 const simReken=()=>{S.live=S.s.sim(S.st)};
 function simTeken(){
  simReken();const s=S.s,klaarVs=S.vi>=s.vs.length;
- app.innerHTML=kop(s.t,'lab')+`<div class="teller"><span>Stap 2 · Zet er spanning op</span><span>Oranje is stroom</span></div>
+ app.innerHTML=kop(s.t,'thuis','<button class="mini" data-go="labLijst">Ander schema</button>')+`<div class="teller"><span>${s.mini?s.sub:'Stap 2 · Zet er spanning op'}</span><span>Oranje is stroom</span></div>
  ${klaarVs?'':simVoorspel()}
  <div class="schema" id="schema">${schemaSVG(s,99,{live:S.live,st:S.st})}</div>
  <div class="status" id="status">${simStatus()}</div>
  <div class="simknoppen" id="knoppen">${simKnoppen()}</div>
  ${s.noot?`<p class="tip">${s.noot}</p>`:''}
- ${klaarVs?`<p class="tip">Speel zelf. Drukknoppen werken zolang je ze vasthoudt.</p><button class="knop zacht" style="margin-top:12px" data-go="puzzelOpnieuw" data-arg="${s.id}">Puzzel het schema opnieuw</button>`:''}`;
+ ${klaarVs?`<p class="tip">Speel zelf. Drukknoppen werken zolang je ze vasthoudt.</p><div class="onderaan"><button class="knop" data-go="lab">${SCHEMAS.some(x=>!data.lab[x.id])?'Volgend schema':'Naar alle schema\'s'}</button>${s.mini?'':`<button class="knop zacht" data-go="puzzelOpnieuw" data-arg="${s.id}">Puzzel het schema opnieuw</button>`}</div>`:''}`;
  bindKnoppen();
 }
 const simStatus=()=>S.s.lampjes(S.st).map(([t,a])=>`<span class="${a?'aan':''}">${t}</span>`).join('');
@@ -765,10 +1186,11 @@ go.caseVolgende=()=>{C.nu++;caseTeken()};
 go.voortgang=()=>{
  const s=stappenStand(),pct=klaarScore(),dagen=data.dagen.length;
  const rij=(tk,a,b)=>`<div class="vrij"><div class="vt"><b>${tk}</b><span>${a} van de ${b}</span></div><div class="balk"><i style="width:${Math.round(100*a/b)}%"></i></div></div>`;
- app.innerHTML=kop('Je voortgang')+`<div class="meter" style="cursor:default"><b>Je bent voor ${pct}% examenklaar</b><span>${dagen?`Je hebt op ${dagen} ${dagen===1?'dag':'verschillende dagen'} geoefend.`:'Je hebt nog niet geoefend. Tijd voor een eerste stroomstootje!'}</span><div class="balk"><i style="width:${pct}%"></i></div></div>
- <div class="blokken">${rij('Symbolen die erin zitten',s.gekend,SYM_IDS.length)}${rij('Kennisvragen die erin zitten',s.feitGekend,FEIT_IDS.length)}${rij('Groepjes geleerd',s.groepen,GROEPEN.length)}${rij("Schema's onder spanning",s.labs,SCHEMAS.length)}${rij('Storingen opgelost',s.cases,ALLE_CASES.length)}</div>
+ app.innerHTML=kop('Je voortgang')+`<div class="meter" style="cursor:default"><b>Je beheerst ${pct}% van de stof</b><span>${dagen?`Je hebt op ${dagen} ${dagen===1?'dag':'verschillende dagen'} geoefend.`:'Je hebt nog niet geoefend. Tijd voor een eerste stroomstootje!'}</span><div class="balk"><i style="width:${pct}%"></i></div></div>
+ <div class="blokken">${rij('Hoofdstukken van Stroomstad',s.verhalen,VERHALEN.length)}${rij('Symbolen die erin zitten',s.gekend,SYM_IDS.length)}${rij('Kennisvragen die erin zitten',s.feitGekend,FEIT_IDS.length)}${rij('Groepjes geleerd',s.groepen,GROEPEN.length)}${rij("Schema's onder spanning",s.labs,SCHEMAS.length)}${rij('Storingen opgelost',s.cases,ALLE_CASES.length)}</div>
  ${s.lastig?`<button class="knop" data-go="quizOpfris">Vandaag ${s.lastig} opfrissen</button>`:'<p class="tip">Alles is opgefrist voor vandaag. Morgen komt er vanzelf weer wat terug.</p>'}
  <div class="uitlegblok"><h3>Wanneer zit iets erin?</h3><p>Heb je iets goed, dan komt het terug na 1 dag, daarna na 3 dagen en daarna na een week. Heb je het dan nog steeds goed, dan zit het erin. Heb je het fout, dan begint het opnieuw. Zo blijft het hangen tot het examen.</p><p>Ook wat erin zit, komt af en toe terug om op te frissen.</p></div>
+ <div class="uitlegblok"><h3>Wat meet dit?</h3><p>Hoeveel je beheerst van wat er in Stroomstoot zit. Dat zijn de symbolen, de kennisvragen, de schema's en de storingen. Op 100% ken je dat allemaal en weet je het na een paar weken nog steeds.</p><p>Het praktijkdeel van het examen, zoals aansluiten en meten met echte draden, oefen je met je handen. Dat kan Stroomstoot niet voor je doen. Check ook altijd je lesboek, want examens verschillen per opleiding.</p></div>
  <button class="knop zacht" data-go="backup" data-arg="voortgang">Maak een back-up of zet er een terug</button>`;
  bovenaan();
 };
@@ -778,7 +1200,7 @@ const isApp=()=>{try{return matchMedia('(display-mode: standalone)').matches||na
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isAndroid=()=>/Android/.test(navigator.userAgent||'');
 const SITE=/github\.io$/.test(location.hostname)||window.__SITE===true;
-const WAT=`Leer schema's lezen voor je examen Elektrisch schakelen. In korte rondjes, met een quiz die onthoudt wat je lastig vindt.`;
+const WAT=`Leer schema's lezen voor je examen Elektrisch schakelen. Met een verhaal, ezelsbruggen en een quiz die onthoudt wat je lastig vindt.`;
 function beginschermStappen(){
  const ic=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
  const DEEL=ic('<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>');
@@ -809,7 +1231,7 @@ go.over=()=>{
   <button class="rij" data-go="backup" data-arg="over"><div class="t"><b>Back-up</b><span>Voor als je een nieuwe telefoon krijgt.</span></div><span class="pijl">›</span></button>
  </div>
  <div class="uitlegblok"><h3>Privacy</h3><p>Alles wat je doet, blijft op je eigen telefoon. Geen account, geen reclame, geen AI. De website staat bij GitHub. Zoals bij elke website kan GitHub zien dat de pagina wordt geopend, maar niet wat je in Stroomstoot doet.</p><p>Verwijder je de app of je browsergegevens, dan is je voortgang weg. Maak dus af en toe een back-up.</p></div>
- <p class="tip" style="text-align:center">Stroomstoot versie 1.0 · Gemaakt door Denkstroom</p>`;
+ <p class="tip" style="text-align:center">Stroomstoot versie ${VERSIE} · Gemaakt door Denkstroom</p>`;
  bovenaan();
 };
 let BT='over';
@@ -835,10 +1257,35 @@ async function zetTerug(f){
   data=Object.assign(leeg(),d.data,{welkom:true});bewaar();meld('Gelukt! Je voortgang is teruggezet.')}
  catch(e){meld('Dit bestand is geen back-up van Stroomstoot.')}
 }
+// =================== NIEUW IN DEZE VERSIE ===================
+// Wie de app al gebruikte, ziet na een update één keer wat er nieuw is. Nieuwe gebruikers niet.
+// Bij een volgende update: VERSIE ophogen en NIEUW vervangen.
+const VERSIE='2.0';
+let NIEUW_KOP='Er is iets omgeschakeld',NIEUW_KNOP='Inschakelen';
+let NIEUW=[
+ ['wissel','Stroomstad','Een verhaal in een stad vol bruggen en wissels. Je denkt dat je speelt, maar oeps, je hebt geleerd.'],
+ ['🫏','Ezelsbruggen','Bij elk symbool staat een ezelsbrug. Weet jij een betere? Dan verzin je hem zelf.'],
+ ['drukmaak','Stroom volgen','Zes kleine schema\'s om te oefenen voordat het echte werk begint.'],
+ ['🎯','Eerlijke meter','Je ziet nu hoeveel procent van de stof je beheerst.']];
+function toonNieuw(){
+ const d=document.createElement('div');d.className='nieuw-bg';
+ d.innerHTML=`<div class="nieuw" role="dialog" aria-modal="true" aria-label="Nieuw in Stroomstoot" tabindex="-1">${appLogo()}<h2>${NIEUW_KOP}</h2>
+ <ul>${NIEUW.map(([i,t,z])=>`<li><span class="ic" aria-hidden="true">${SYM[i]?svg(i):i}</span><span><b>${t}</b><br>${z}</span></li>`).join('')}</ul>
+ <button class="knop">${NIEUW_KNOP}</button><p class="v">versie ${VERSIE}</p></div>`;
+ d.querySelector('.knop').onclick=()=>d.remove();
+ document.body.appendChild(d);d.querySelector('.nieuw').focus({preventScroll:true});
+}
+function checkNieuw(){
+ let gezien=null;try{gezien=localStorage.getItem('stroomstoot-nieuw')}catch(e){}
+ if(gezien===VERSIE)return;
+ try{localStorage.setItem('stroomstoot-nieuw',VERSIE)}catch(e){}
+ if(data.t>0)toonNieuw();
+}
 function start(){
  let browser=false;try{browser=!!localStorage.getItem('stroomstoot-browser')}catch(e){}
  if(SITE&&!isApp()&&!browser)return go.beginscherm();
  go.thuis();
+ checkNieuw();
 }
 if(SITE&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
